@@ -40,7 +40,7 @@ input[type=search]{flex:1 1 220px}select{flex:1 1 140px}
 .seg button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#06241a}}
 .tabs{display:flex;gap:4px;margin:18px 0 10px;border-bottom:2px solid var(--line)}
-.tabs button{font:inherit;font-weight:800;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs{overflow-x:auto}.tabs button{white-space:nowrap;font:inherit;font-weight:800;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
 .tabs button[aria-selected=true]{color:var(--brand);border-color:var(--brand)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mute);align-items:center;margin:6px 0 12px}
 .count{font-size:14px;color:var(--mute);margin:6px 2px}
@@ -109,7 +109,30 @@ dialog::backdrop{background:rgba(5,20,15,.6)}
 .opp button:hover{border-color:var(--brand)}
 .path{background:var(--brand2);border-radius:12px;padding:10px 12px;font-size:14px}
 .path ol{margin:6px 0 0;padding-left:20px}
-@media(max-width:700px){.seg small{width:100%}}
+.notice{display:flex;gap:12px;align-items:flex-start;background:#fff4d6;border:2px solid #f0b429;border-radius:14px;padding:12px 14px;margin-top:16px;color:#4a3300;cursor:pointer;text-align:left;width:100%;font:inherit}
+.notice b{color:#8a4b00}.notice .ic{font-size:26px;line-height:1}.notice small{display:block;margin-top:2px;color:#6b4a00}
+.notice .more{margin-left:auto;font-weight:800;color:#8a4b00;white-space:nowrap;align-self:center}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .notice{background:#3a2d0c;border-color:#b8861b;color:#ffe9b0}:root:not([data-theme=light]) .notice b,:root:not([data-theme=light]) .notice .more{color:#ffd166}:root:not([data-theme=light]) .notice small{color:#e8cf8a}}
+.info .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.info h3{margin:0 0 10px;font-size:17px;color:var(--brand)}
+.info ul{margin:0;padding-left:20px}.info li{margin:5px 0}
+.info .sub2{font-size:13px;color:var(--mute)}
+.policy{border:2px solid #f0b429;background:#fff9e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .policy{background:#2e2410;border-color:#b8861b}}
+.policy h3{color:#8a4b00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .policy h3{color:#ffd166}}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0}
+.step{flex:1 1 150px;border-radius:12px;padding:10px 12px;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.step b{display:block;font-size:16px;margin-bottom:2px}
+.step.s1{border-color:#e0a800}.step.s2{border-color:#e07b00}.step.s3{border-color:#d6336c;background:var(--fbg)}
+.step .n{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;width:22px;height:22px;text-align:center;line-height:22px;font-size:13px;margin-right:6px}
+.arrow{align-self:center;color:var(--mute);font-weight:800}
+dl.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:0}
+dl.kv dt{color:var(--mute);font-size:14px}dl.kv dd{margin:0;font-weight:700}
+.rulebox{background:var(--brand2);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tbl th{background:var(--brand2)}
+.toplink{font:inherit;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+@media(max-width:700px){.seg small{width:100%}dl.kv{grid-template-columns:90px 1fr}.notice{flex-wrap:wrap}.notice .more{margin-left:38px}}
 </style>
 </head>
 <body>
@@ -161,7 +184,8 @@ dialog::backdrop{background:rgba(5,20,15,.6)}
 </section>
 
 <div class="wrap">
-<div class="panel">
+<button class="notice" id="notice" type="button"><span class="ic">📣</span><span><b>참가자 모두 확인해 주세요 — 사제동행 취지 구현 방침</b><small>학생이 모두 즐겁게 참여하도록, 학생 집중 공격·성인끼리만 랠리 금지 · 주의 1회 후 같은 행위가 계속되면 몰수패</small></span><span class="more">자세히 ›</span></button>
+<div class="panel" id="panel">
  <div class="row">
   <input id="q" type="search" placeholder="이름 검색 (예: 김종호)" autocomplete="off" aria-label="이름 검색">
   <select id="school" aria-label="학교 선택"></select>
@@ -177,8 +201,9 @@ dialog::backdrop{background:rgba(5,20,15,.6)}
  <button role="tab" aria-selected="true" data-v="school">학교별</button>
  <button role="tab" aria-selected="false" data-v="div">대진표(부문별)</button>
  <button role="tab" aria-selected="false" data-v="num">번호순</button>
+ <button role="tab" aria-selected="false" data-v="info">회의결과·규칙</button>
 </div>
-<div class="legend">구분:
+<div class="legend" id="legend">구분:
  <span class="role r-stu">학생</span><span class="role r-par">학부모</span><span class="role r-tea">교사·교직원</span><span class="role r-adm">교장·교감</span><span class="role r-off">교육지원청</span>
  <span>· 노란 배경 = 검색한 사람 · 카드를 누르면 대진 확인</span>
 </div>
@@ -289,6 +314,82 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('team')){e.preventDefault();openTeam(+e.target.dataset.n)}});
 
+
+const REFN=16;
+function infoView(){
+ return `<div class="info">
+ <div class="card policy" id="policy"><h3>⭐ 대회 운영 방침 — 사제동행 취지 구현 <span class="sub2">(참가자 모두에게 전달 요함)</span></h3>
+  <ul>
+   <li>사제동행 대회의 취지에 따라 <b>학생 모두가 경기에 참여</b>하여 즐겁고 행복한 시간을 보내며 땀 흘릴 수 있도록 운영합니다.</li>
+   <li>교사·학부모 등 <b>성인 선수는 승부에 치우쳐 학생을 집중적으로 공격하거나, 학생을 배제하고 성인끼리만 랠리하지 않으며</b>, 학생에게 치는 기회를 고르게 주어 학생이 다양하게 참여할 수 있도록 배려함을 원칙으로 합니다.</li>
+  </ul>
+  <div class="steps">
+   <div class="step s1"><b><span class="n">1</span>취지에 맞지 않는 경기</b>대회 심판이 확인</div><span class="arrow">→</span>
+   <div class="step s2"><b><span class="n">2</span>해당 팀에 1회 주의</b>심판이 경기 중 주의를 줍니다</div><span class="arrow">→</span>
+   <div class="step s3"><b><span class="n">3</span>같은 행위가 계속되면 몰수패</b>해당 경기 몰수패 처리</div>
+  </div>
+  <p class="sub2" style="margin:0">※ 심판 협의회에서 모든 심판이 동일한 기준으로 적용하기로 했습니다.</p>
+ </div>
+
+ <div class="card"><h3>📅 대회 개요</h3>
+  <dl class="kv"><dt>경기 시작</dt><dd>2026. 12. 17.(목) 14:00 ~ 18:00경 종료 예정</dd>
+  <dt>경기 장소</dt><dd>원통체육관</dd>
+  <dt>시합구</dt><dd>베스트원 501</dd>
+  <dt>참가 규모</dt><dd>85팀 170명 (13개 부문: 여자복식 4 · 남자복식 5 · 혼합복식 4)</dd>
+  <dt>참가 원칙</dt><dd>1인 1팀 참가</dd></dl>
+  <p class="sub2" style="margin:10px 0 0">경기운영담당자는 경기 시작 전 13:00까지 원통체육관으로 모입니다.</p>
+ </div>
+
+ <div class="card"><h3>🏸 경기 규칙</h3>
+  <div class="rulebox"><b>21점 1세트</b> (듀스 없음) · <b>11점에서 코트체인지</b> · <b>20:20 동점이면 21점을 먼저 얻은 팀 승리</b></div>
+  <ul>
+   <li>예선리그전 중 <b>2팀이 동률</b>이면 <b>승자승</b></li>
+   <li><b>3팀 이상 동률</b>이면 <b>실점이 적은 팀</b></li>
+   <li>점수도 동률이면 <b>연장자(2명 나이 합계) 순</b></li>
+  </ul>
+ </div>
+
+ <div class="card"><h3>🧭 조 편성 · 급수 조정 · 혼합그룹</h3>
+  <ul>
+   <li><b>조 편성</b>은 대회 운영 프로그램을 이용하여 <b>무작위로 추첨·편성</b>했습니다.</li>
+   <li><b>급수 조정</b>은 신청팀, 신청자 나이, 신청팀 평균 급수 및 동호회 활동 경력을 인제군배드민턴협회 심판진 의견에 따라 종합 고려하여 조정했습니다.</li>
+   <li>신청자 중 예년 기준 급수를 낮추어 신청한 경우 본부(대표자회의) 협의를 거쳐 급수를 조정했으며, 신청 급수와 달라질 수 있습니다.</li>
+   <li>중·고등 출전팀이 부문별로 적어 단독 편성(리그전 운영)이 어려워 <b>학교급을 통합하여 혼합그룹</b>으로 운영합니다.</li>
+  </ul>
+  <table class="tbl" style="margin-top:10px"><tr><th>혼합그룹</th><th>팀 수</th><th>구성</th></tr>
+   <tr><td>여자복식 초중등 혼합그룹</td><td>4팀</td><td>초등 1팀, 중등 3팀</td></tr>
+   <tr><td>남자복식 중고등 혼합그룹</td><td>4팀</td><td>중등 1팀, 고등 3팀</td></tr>
+   <tr><td>혼합복식 중고등 5그룹</td><td>9팀</td><td>중등 7팀, 고등 2팀</td></tr></table>
+ </div>
+
+ <div class="card"><h3>🏆 경기 방식 · 순위 결정</h3>
+  <ul>
+   <li><b>단일 풀리그</b>(3~4팀, 7개 부문): 리그 성적으로 1, 2, 3위 결정</li>
+   <li><b>조별리그 후 결선토너먼트</b>(5개 부문): 2개 조는 각 조 1·2위, 4개 조는 각 조 1위가 준결승에 진출합니다. 결승 승리팀 1위, 결승 패배팀 2위, <b>준결승 패배 2팀이 공동 3위</b>입니다.</li>
+   <li><b>혼합복식 중고등 5그룹</b>(3개 조): 각 조 1위 3팀을 추첨하여 A·B·C조를 정하고, <b>A조 1위는 부전승</b>으로 결승에 진출합니다. B·C조 준결승 패배팀이 3위입니다.</li>
+  </ul>
+  <p class="sub2" style="margin:8px 0 0">부문별 조 편성과 리그 대진은 <button class="toplink" data-go="div">대진표(부문별)</button> 탭에서 확인하세요.</p>
+ </div>
+
+ <div class="card"><h3>🎁 시상</h3>
+  <ul><li>각 그룹별 <b>1, 2, 3위 팀</b> 시상 (시상품 및 기념품 각 2개씩, 선수 1인당 시상품·기념품 각 1개)</li></ul>
+ </div>
+
+ <div class="card"><h3>👥 경기 운영 조직</h3>
+  <table class="tbl"><tr><th>구분</th><th>담당</th><th>내용</th></tr>
+   <tr><td>경기총괄</td><td>인제교육지원청, 인제배드민턴협회</td><td>경기총괄 및 경기안내</td></tr>
+   <tr><td>심판부</td><td>인제군배드민턴협회 심판 ${REFN}명</td><td>심판배정 및 판정</td></tr>
+   <tr><td>시상부</td><td>인제교육지원청</td><td>시상</td></tr></table>
+ </div>
+
+ <div class="card"><h3>📝 회의 정보</h3>
+  <dl class="kv"><dt>회의 일시</dt><dd>2026. 11. 24.(화) 16:00~18:00</dd>
+  <dt>장소</dt><dd>강원특별자치도인제교육지원청 별관 특수교육센터</dd>
+  <dt>안건</dt><dd>배드민턴대회 참가 급수 조정 및 운영 전반</dd></dl>
+  <p class="sub2" style="margin:10px 0 0">본 회의에서 정하지 않은 사항은 강원도교직원배드민턴대회 규정 및 진행팀 회의를 거쳐 결정하며, 경기 운영 방식과 시상 등은 진행 상황에 따라 변동될 수 있습니다.</p>
+ </div></div>`;
+}
+
 /* filters */
 const state={q:'',school:'',lv:'',e:'',g:'',role:'',view:'school'};
 const schools=[...new Set(T.flatMap(t=>t.p.map(x=>x.s)))].sort((a,b)=>{
@@ -330,8 +431,11 @@ function divCard(d,hits,open){
 }
 const cmpD=(a,b)=>DIVS.indexOf(a)-DIVS.indexOf(b);
 function render(){
+ const isInfo=state.view==='info';
+ ['#panel','#legend','#count'].forEach(s=>$(s).style.display=isInfo?'none':'');
  document.querySelectorAll('.seg').forEach(el=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(state[el.dataset.k]==b.dataset.v))));
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===state.view)));
+ if(isInfo){$('#out').innerHTML=infoView();return}
  const list=T.filter(match);
  $('#count').textContent=`검색 결과 ${list.length}팀`+(list.length?` · 참가자 ${list.length*2}명`:'');
  let h='';
@@ -356,7 +460,11 @@ function init(){
  segs();
  $('#q').oninput=e=>{state.q=e.target.value;render()};
  $('#reset').onclick=()=>{Object.assign(state,{q:'',school:'',lv:'',e:'',g:'',role:''});$('#q').value='';$('#school').value='';render()};
- document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render()});
+ const setView=v=>{state.view=v;render();try{history.replaceState(null,'',v==='info'?'#rules':location.pathname+location.search)}catch(e){}};
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+ $('#notice').onclick=()=>{setView('info');scrollTo({top:$('.tabs').offsetTop-8,behavior:'smooth'})};
+ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){setView(g.dataset.go);scrollTo({top:$('.tabs').offsetTop-8})}});
+ if(location.hash==='#rules')state.view='info';
  render();
  const m=location.hash.match(/^#t(\d+)$/);if(m)openTeam(+m[1]);
 }
