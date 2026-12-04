@@ -3,80 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026 인제 사제동행 배드민턴대회 | 참가자 확인</title>
-<meta name="description" content="2026 인제 사제동행 배드민턴대회 참가 명단 - 학교별 · 종목별 · 그룹별 확인">
+<title>2026 인제 사제동행 배드민턴대회 | 참가자·대진표</title>
+<meta name="description" content="2026 인제 사제동행 배드민턴대회 참가자 명단과 조 편성·리그·토너먼트 대진표">
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--mute:#5d6b79;--line:#e1e6eb;--brand:#0b6b57;--brand2:#e8f4f0;
+:root{--bg:#f2f6f4;--card:#fff;--ink:#14221d;--mute:#5a6b64;--line:#dde6e2;--brand:#0b6b4f;--brand2:#e3f3ec;--lime:#d9f24a;
 --stu:#1d6fdc;--stubg:#e6f0fd;--par:#b45f06;--parbg:#fdf0dc;--tea:#1b7f4b;--teabg:#e2f5ea;--off:#7a3fb5;--offbg:#f0e8fa;--adm:#0e7c86;--admbg:#e0f4f6;
---m:#1d6fdc;--f:#d6336c;--x:#7a3fb5;--hl:#fff3a8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10161c;--card:#19212a;--ink:#e8edf2;--mute:#9aa8b6;--line:#2a3541;--brand:#4fcfae;--brand2:#14312b;
---stu:#7ab4ff;--stubg:#16294a;--par:#f3b062;--parbg:#3a2a12;--tea:#6fd69b;--teabg:#12301f;--off:#c39bf0;--offbg:#2c1f40;--adm:#62d3dd;--admbg:#10323a;--m:#7ab4ff;--f:#ff8fb7;--x:#c39bf0;--hl:#5a4d0a}}
+--m:#1d6fdc;--f:#d6336c;--x:#7a3fb5;--fbg:#fde6ef;--hl:#fff3a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1714;--card:#17221e;--ink:#e8f0ec;--mute:#9bb0a7;--line:#27372f;--brand:#52d1a8;--brand2:#143127;
+--stu:#7ab4ff;--stubg:#16294a;--par:#f3b062;--parbg:#3a2a12;--tea:#6fd69b;--teabg:#12301f;--off:#c39bf0;--offbg:#2c1f40;--adm:#62d3dd;--admbg:#10323a;--m:#7ab4ff;--f:#ff8fb7;--x:#c39bf0;--fbg:#42202f;--hl:#5a4d0a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.45}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
-header{padding:28px 0 14px}
-.org{font-size:13px;color:var(--brand);font-weight:700;letter-spacing:.02em}
-h1{margin:4px 0 6px;font-size:clamp(22px,5vw,32px);line-height:1.2}
-.meta{color:var(--mute);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mute)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:8px;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0d7a57 0%,#0a4a49 60%,#0a2f3a 100%)}
+.hero svg.art{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:1000px;margin:0 auto;padding:34px 16px 30px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px}
+.hero h1{margin:14px 0 6px;font-size:clamp(26px,6.4vw,46px);line-height:1.12;font-weight:900;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{margin:0;max-width:560px;color:rgba(255,255,255,.88);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:12px;font-size:13px}
+.chips b{color:var(--lime);font-size:17px;margin-right:3px}
+.shuttle{animation:fly 5s ease-in-out infinite;transform-origin:center}
+@keyframes fly{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,10px)}}
+@media(prefers-reduced-motion:reduce){.shuttle{animation:none}}
+.netline{height:10px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 9px);opacity:.75;border-top:3px solid #fff}
+/* controls */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 input[type=search],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-input[type=search]{flex:1 1 220px}
-select{flex:1 1 140px}
+input[type=search]{flex:1 1 220px}select{flex:1 1 140px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 .seg small{color:var(--mute);width:56px;font-size:12px}
 .seg button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:36px}
 .seg button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#06241a}}
 .tabs{display:flex;gap:4px;margin:18px 0 10px;border-bottom:2px solid var(--line)}
-.tabs button{font:inherit;font-weight:700;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button{font:inherit;font-weight:800;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
 .tabs button[aria-selected=true]{color:var(--brand);border-color:var(--brand)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mute);align-items:center;margin:6px 0 12px}
 .count{font-size:14px;color:var(--mute);margin:6px 2px}
-.grp{margin:20px 0 8px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.grp i{font-style:normal;font-size:12px;color:var(--mute);font-weight:400}
+.hint{font-size:13px;color:var(--mute);margin:0 2px 10px}
+.reset{font:inherit;font-size:13px;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline;padding:6px 0}
+/* tags & roles */
+.tag{padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}
+.tag.M{background:var(--stubg);color:var(--m)}.tag.F{background:var(--fbg);color:var(--f)}.tag.X{background:var(--offbg);color:var(--x)}
+.tag.lv{background:var(--brand2);color:var(--brand)}.tag.pool{background:#fff3c4;color:#7a5b00}
+.role{font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.r-stu{background:var(--stubg);color:var(--stu)}.r-par{background:var(--parbg);color:var(--par)}.r-tea{background:var(--teabg);color:var(--tea)}.r-off{background:var(--offbg);color:var(--off)}.r-adm{background:var(--admbg);color:var(--adm)}
+/* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.team{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;border-left:5px solid var(--c)}
+.team{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;border-left:5px solid var(--c);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.team:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.team:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .team.M{--c:var(--m)}.team.F{--c:var(--f)}.team.X{--c:var(--x)}
 .th{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:12px}
 .no{font-weight:800;color:var(--mute)}
-.tag{padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}
-.tag.M{background:var(--stubg);color:var(--m)}.tag.F{background:#fde6ef;color:var(--f)}.tag.X{background:var(--offbg);color:var(--x)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.F{background:#42202f}}
-.tag.lv{background:var(--brand2);color:var(--brand)}
-.p{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px}
-.p+.p{margin-top:4px}
+.go{margin-left:auto;font-size:12px;color:var(--brand);font-weight:700}
+.p{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px}.p+.p{margin-top:4px}
 .p.hit{background:var(--hl)}
-.nm{font-weight:700;font-size:16px}
-.sc{font-size:12px;color:var(--mute)}
-.role{margin-left:auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;white-space:nowrap}
-.r-stu{background:var(--stubg);color:var(--stu)}.r-par{background:var(--parbg);color:var(--par)}.r-tea{background:var(--teabg);color:var(--tea)}.r-off{background:var(--offbg);color:var(--off)}.r-adm{background:var(--admbg);color:var(--adm)}
-.vs{display:none}
-.school{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
-.school>summary{cursor:pointer;padding:14px;font-weight:800;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.school>summary::-webkit-details-marker{display:none}
-.school>summary:before{content:"▸";color:var(--mute)}
-.school[open]>summary:before{content:"▾"}
-.school .sub{font-weight:400;font-size:13px;color:var(--mute);margin-left:auto}
-.school .grid{padding:0 12px 12px}
+.nm{font-weight:700;font-size:16px}.sc{font-size:12px;color:var(--mute)}.role{margin-left:auto}
+.school,.div{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.school>summary,.div>summary{cursor:pointer;padding:14px;font-weight:800;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+summary::-webkit-details-marker{display:none}
+.school>summary:before,.div>summary:before{content:"▸";color:var(--mute)}
+details[open]>summary:before{content:"▾"}
+.sub{font-weight:400;font-size:13px;color:var(--mute);margin-left:auto}
+.school .grid,.divbody{padding:0 12px 14px}
+.divbody h4{margin:14px 0 6px;font-size:14px;color:var(--brand)}
+.fmt{background:var(--brand2);border-radius:10px;padding:10px 12px;font-size:14px}
+.pools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pool{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}
+.pool h5{margin:2px 4px 6px;font-size:14px;display:flex;gap:6px;align-items:center}
+.mini{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:5px;cursor:pointer}
+.mini:hover{border-color:var(--brand)}
+.mini.hit{background:var(--hl)}
+.mini b{font-size:15px}.mini small{color:var(--mute)}
+.rr{font-size:14px;margin:0;padding:0;list-style:none}
+.rr li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.rr li:last-child{border:0}
+.rr .rd{display:inline-block;min-width:44px;font-size:12px;color:var(--mute)}
+.vs{color:var(--mute);margin:0 6px;font-size:12px}
+.lk{font:inherit;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+svg.br{width:100%;max-width:520px;height:auto;display:block}
+svg.br text{font-size:12px;fill:var(--ink);font-family:inherit}
+svg.br .sl{fill:var(--card);stroke:var(--line)}
+svg.br .sl.hl{fill:var(--hl);stroke:var(--brand);stroke-width:2}
+svg.br .fn{fill:var(--brand);stroke:none}svg.br .fn+text{fill:#fff;font-weight:800}
+svg.br path{fill:none;stroke:var(--mute);stroke-width:1.6}
+svg.br .cap{fill:var(--mute);font-size:11px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 footer{margin-top:30px;font-size:12px;color:var(--mute)}
-.reset{font:inherit;font-size:13px;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline}
-@media(max-width:700px){.panel{position:static}.stats{grid-template-columns:repeat(2,1fr)}.seg small{width:100%}}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,20,15,.6)}
+.dh{position:sticky;top:0;background:linear-gradient(135deg,#0d7a57,#0a3f45);color:#fff;padding:16px 18px;display:flex;gap:10px;align-items:flex-start}
+.dh h2{margin:0;font-size:18px;line-height:1.3}.dh small{opacity:.85}
+.dh button{margin-left:auto;font:inherit;font-size:22px;line-height:1;color:#fff;background:rgba(255,255,255,.18);border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;flex:none}
+.db{padding:14px 18px 22px}
+.db h3{margin:18px 0 8px;font-size:15px;color:var(--brand)}
+.db h3:first-child{margin-top:2px}
+.opp{display:flex;flex-wrap:wrap;gap:6px}
+.opp button{font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:10px;cursor:pointer}
+.opp button:hover{border-color:var(--brand)}
+.path{background:var(--brand2);border-radius:12px;padding:10px 12px;font-size:14px}
+.path ol{margin:6px 0 0;padding-left:20px}
+@media(max-width:700px){.seg small{width:100%}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
- <div class="org">인제교육지원청 · 참가자 확인용</div>
- <h1>2026 인제 사제동행 배드민턴대회</h1>
- <div class="meta">참가자 명단 · 총 <span id="total"></span>팀 (복식) · 학교 · 종목 · 그룹 · 참가자 구분별 확인</div>
-</header>
-<section class="controls"><h2>경기 운영 및 시상</h2><p>11월 24일 조정 기준 · 대진표는 추후 게시합니다.</p><details><summary>여자복식 운영 기준</summary><p><strong>중등 1그룹 · 3팀</strong><br>풀리그 · 1,2,3위 시상</p><p><strong>초중등 혼합그룹 · 4팀</strong><br>풀리그 · 1,2,3위 시상</p><p><strong>초등 2그룹 · 8팀</strong><br>2개조 편성(무작위) · 조별 1,2위 결선토너먼트 · 1위, 2위, 공동3위 시상</p><p><strong>고등 2그룹 · 4팀</strong><br>풀리그 · 1,2,3위 시상</p></details><details><summary>남자복식 운영 기준</summary><p><strong>초등 3그룹 · 4팀</strong><br>풀리그 · 1,2,3위 시상</p><p><strong>고등 3그룹 · 6팀</strong><br>2개조 편성(무작위) · 조별 1,2위 결선토너먼트 · 1위, 2위, 공동3위 시상</p><p><strong>중고등 혼합그룹 · 4팀</strong><br>풀리그 · 1,2,3위 시상</p><p><strong>초등 4그룹 · 15팀</strong><br>4개조 편성(무작위) · 조별 1위 결선토너먼트 · 1위, 2위, 공동3위 시상</p><p><strong>중등 4그룹 · 3팀</strong><br>풀리그 · 1,2,3위 시상</p></details><details><summary>혼합복식 운영 기준</summary><p><strong>중고등 5그룹 · 8팀</strong><br>2개조 편성(무작위) · 조별 1,2위 결선토너먼트 · 1위, 2위, 공동3위 시상</p><p><strong>초등 6그룹 · 14팀</strong><br>4개조 편성(무작위) · 조별 1위 결선토너먼트 · 1위, 2위, 공동3위 시상</p><p><strong>중등 6그룹 · 4팀</strong><br>풀리그 · 1,2,3위 시상</p><p><strong>고등 6그룹 · 6팀</strong><br>2개조 편성(무작위) · 조별 1,2위 결선토너먼트 · 1위, 2위, 공동3위 시상</p></details></section>
-<div class="stats" id="stats"></div>
+<section class="hero">
+<svg class="art" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H8M0 0V8" stroke="#fff" stroke-width="1" opacity=".5"/></pattern>
+ <pattern id="str" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9M0 0V9" stroke="#fff" stroke-width="1.2" opacity=".6"/></pattern>
+ <clipPath id="hd"><ellipse cx="0" cy="0" rx="44" ry="58"/></clipPath></defs>
+ <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3">
+  <rect x="40" y="30" width="1120" height="340"/>
+  <line x1="40" y1="55" x2="1160" y2="55"/><line x1="40" y1="345" x2="1160" y2="345"/>
+  <line x1="434" y1="30" x2="434" y2="370"/><line x1="766" y1="30" x2="766" y2="370"/>
+  <line x1="76" y1="30" x2="76" y2="370"/><line x1="1124" y1="30" x2="1124" y2="370"/>
+  <line x1="40" y1="200" x2="434" y2="200"/><line x1="766" y1="200" x2="1160" y2="200"/>
+ </g>
+ <rect x="596" y="14" width="8" height="372" fill="url(#mesh)" opacity=".55"/>
+ <line x1="600" y1="14" x2="600" y2="386" stroke="#fff" stroke-width="3" opacity=".7"/>
+ <!-- racket -->
+ <g transform="translate(850 250) rotate(38)" opacity=".92">
+  <ellipse cx="0" cy="0" rx="44" ry="58" fill="rgba(255,255,255,.08)"/>
+  <g clip-path="url(#hd)"><rect x="-50" y="-64" width="100" height="128" fill="url(#str)"/></g>
+  <ellipse cx="0" cy="0" rx="44" ry="58" fill="none" stroke="#fff" stroke-width="6"/>
+  <path d="M-14 56 L0 92 L14 56" fill="none" stroke="#fff" stroke-width="5"/>
+  <rect x="-6" y="90" width="12" height="62" rx="5" fill="#d9f24a"/>
+ </g>
+ <g transform="translate(1040 290) rotate(-32)" opacity=".5">
+  <ellipse cx="0" cy="0" rx="44" ry="58" fill="rgba(255,255,255,.06)"/>
+  <g clip-path="url(#hd)"><rect x="-50" y="-64" width="100" height="128" fill="url(#str)"/></g>
+  <ellipse cx="0" cy="0" rx="44" ry="58" fill="none" stroke="#fff" stroke-width="6"/>
+  <path d="M-14 56 L0 92 L14 56" fill="none" stroke="#fff" stroke-width="5"/>
+  <rect x="-6" y="90" width="12" height="62" rx="5" fill="#fff"/>
+ </g>
+ <!-- shuttlecock -->
+ <g class="shuttle"><g transform="translate(700 120) rotate(-28)">
+  <g stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"><line x1="110" y1="-14" x2="190" y2="-14"/><line x1="120" y1="0" x2="215" y2="0"/><line x1="110" y1="14" x2="185" y2="14"/></g>
+  <path d="M10 -8 L96 -44 Q116 0 96 44 L10 8 Z" fill="#fff"/>
+  <g stroke="#0a5a47" stroke-width="2" opacity=".55"><line x1="14" y1="-5" x2="100" y2="-30"/><line x1="14" y1="-2" x2="104" y2="-10"/><line x1="14" y1="2" x2="104" y2="10"/><line x1="14" y1="5" x2="100" y2="30"/></g>
+  <path d="M84 -42 Q110 0 84 42" fill="none" stroke="#d9f24a" stroke-width="5"/>
+  <circle cx="0" cy="0" r="17" fill="#f6e7c9" stroke="#fff" stroke-width="3"/>
+ </g></g>
+</svg>
+<div class="in">
+ <span class="kick">🏸 인제교육지원청 · 참가자·대진표 확인</span>
+ <h1>2026 인제 <em>사제동행</em><br>배드민턴대회</h1>
+ <p>선생님과 학생, 학부모와 학생이 함께 뛰는 복식 대회입니다. 이름을 누르면 우리 팀의 조 편성과 리그·토너먼트 대진을 볼 수 있어요.</p>
+ <div class="chips" id="chips"></div>
+</div>
+<div class="netline"></div>
+</section>
 
+<div class="wrap">
 <div class="panel">
  <div class="row">
   <input id="q" type="search" placeholder="이름 검색 (예: 김종호)" autocomplete="off" aria-label="이름 검색">
@@ -86,38 +170,131 @@ footer{margin-top:30px;font-size:12px;color:var(--mute)}
  <div class="seg" data-k="e"><small>종목</small></div>
  <div class="seg" data-k="g"><small>그룹</small></div>
  <div class="seg" data-k="role"><small>구분</small></div>
- <div style="margin-top:8px"><button class="reset" id="reset">필터 초기화</button></div>
+ <button class="reset" id="reset">필터 초기화</button>
 </div>
 
 <div class="tabs" role="tablist">
  <button role="tab" aria-selected="true" data-v="school">학교별</button>
- <button role="tab" aria-selected="false" data-v="div">종목·그룹별</button>
+ <button role="tab" aria-selected="false" data-v="div">대진표(부문별)</button>
  <button role="tab" aria-selected="false" data-v="num">번호순</button>
 </div>
-<div class="legend">구분 표시:
- <span class="role r-stu">학생</span><span class="role r-par">학부모</span><span class="role r-tea">교사</span><span class="role r-tea">교직원</span><span class="role r-adm">교장</span><span class="role r-adm">교감</span><span class="role r-off">교육지원청</span>
- <span>· 노란 배경 = 검색한 사람</span>
+<div class="legend">구분:
+ <span class="role r-stu">학생</span><span class="role r-par">학부모</span><span class="role r-tea">교사·교직원</span><span class="role r-adm">교장·교감</span><span class="role r-off">교육지원청</span>
+ <span>· 노란 배경 = 검색한 사람 · 카드를 누르면 대진 확인</span>
 </div>
 <div class="count" id="count"></div>
 <div id="out"></div>
-<footer>자료: 2026 인제 사제동행배드민턴대회 참가자 명단(11.23. 기준). 그룹 숫자는 출전급수이며, 같은 종목·학교급 안에서 같은 그룹끼리 경기합니다. 명단은 변경될 수 있으니 최종 대진표를 확인하세요.</footer>
+<footer>자료: 2026 인제 사제동행배드민턴대회 조정급수 및 그룹편성(85팀) · 대진표. 그룹 숫자는 출전급수이며, 조는 무작위 편성 결과입니다. 아래 리그 대진은 "조 안의 모든 팀과 1경기씩" 겨루는 조합을 보여 주며, 실제 경기 순서와 시간은 현장 운영에 따릅니다.</footer>
 </div>
+
+<dialog id="dlg"><div class="dh"><div><h2 id="dt"></h2><small id="ds"></small></div><button id="dx" aria-label="닫기">×</button></div><div class="db" id="db"></div></dialog>
+
 <script>
-const TEAMS=[{"n":1,"e":"F","l":"중등","g":"1그룹","p":[{"s":"원통중학교","m":"김누리","r":"교사"},{"s":"원통중학교","m":"김선아","r":"학생"}]},{"n":2,"e":"F","l":"중등","g":"1그룹","p":[{"s":"서화중학교","m":"김슬예","r":"교사"},{"s":"서화중학교","m":"이다경","r":"학생"}]},{"n":3,"e":"F","l":"중등","g":"1그룹","p":[{"s":"서화중학교","m":"백미경","r":"교사"},{"s":"서화중학교","m":"김애란","r":"학생"}]},{"n":4,"e":"F","l":"초중등","g":"혼합그룹","p":[{"s":"인제남초등학교","m":"송정은","r":"스포츠강사"},{"s":"인제남초등학교","m":"김담원","r":"학생"}]},{"n":5,"e":"F","l":"초중등","g":"혼합그룹","p":[{"s":"인제중학교","m":"이소람","r":"교사"},{"s":"인제중학교","m":"심서현","r":"학생"}]},{"n":6,"e":"F","l":"초중등","g":"혼합그룹","p":[{"s":"원통중학교","m":"김도현","r":"교사"},{"s":"원통중학교","m":"정윤솔","r":"학생"}]},{"n":7,"e":"F","l":"초중등","g":"혼합그룹","p":[{"s":"원통중학교","m":"이수현","r":"교사"},{"s":"원통중학교","m":"반수진","r":"학생"}]},{"n":8,"e":"F","l":"초등","g":"2그룹","p":[{"s":"인제초등학교","m":"변선우","r":"교사"},{"s":"인제초등학교","m":"윤설아","r":"학생"}]},{"n":9,"e":"F","l":"초등","g":"2그룹","p":[{"s":"인제초등학교","m":"박소연","r":"교사"},{"s":"인제초등학교","m":"김아랑","r":"학생"}]},{"n":10,"e":"F","l":"초등","g":"2그룹","p":[{"s":"인제초등학교","m":"이정윤","r":"교사"},{"s":"인제초등학교","m":"심소율","r":"학생"}]},{"n":11,"e":"F","l":"초등","g":"2그룹","p":[{"s":"인제초등학교","m":"김영이","r":"교사"},{"s":"인제초등학교","m":"박수아","r":"학생"}]},{"n":12,"e":"F","l":"초등","g":"2그룹","p":[{"s":"인제초등학교","m":"이다영","r":"교사"},{"s":"인제초등학교","m":"장서윤","r":"학생"}]},{"n":13,"e":"F","l":"초등","g":"2그룹","p":[{"s":"용대초등학교","m":"김의재","r":"학부모"},{"s":"용대초등학교","m":"심민솔","r":"학생"}]},{"n":14,"e":"F","l":"초등","g":"2그룹","p":[{"s":"용대초등학교","m":"신경미","r":"학부모"},{"s":"용대초등학교","m":"이은서","r":"학생"}]},{"n":15,"e":"F","l":"초등","g":"2그룹","p":[{"s":"용대초등학교","m":"이혜경","r":"학부모"},{"s":"용대초등학교","m":"박지우","r":"학생"}]},{"n":16,"e":"F","l":"고등","g":"2그룹","p":[{"s":"원통고등학교","m":"김현진","r":"교감"},{"s":"원통고등학교","m":"송채은","r":"학생"}]},{"n":17,"e":"F","l":"고등","g":"2그룹","p":[{"s":"원통고등학교","m":"박재연","r":"교사"},{"s":"원통고등학교","m":"박진서","r":"학생"}]},{"n":18,"e":"F","l":"고등","g":"2그룹","p":[{"s":"인제고등학교","m":"한옥란","r":"교장"},{"s":"인제고등학교","m":"한혜원","r":"학생"}]},{"n":19,"e":"F","l":"고등","g":"2그룹","p":[{"s":"인제고등학교","m":"심혜은","r":"전문상담사"},{"s":"인제고등학교","m":"한하랑","r":"학생"}]},{"n":20,"e":"M","l":"초등","g":"3그룹","p":[{"s":"인제초등학교","m":"김종안","r":"교사"},{"s":"인제초등학교","m":"김영민","r":"학생"}]},{"n":21,"e":"M","l":"초등","g":"3그룹","p":[{"s":"인제남초등학교","m":"김종호","r":"교감"},{"s":"인제남초등학교","m":"김병훈","r":"학생"}]},{"n":22,"e":"M","l":"초등","g":"3그룹","p":[{"s":"월학초등학교","m":"진태선","r":"교사"},{"s":"월학초등학교","m":"허남현","r":"학생"}]},{"n":23,"e":"M","l":"초등","g":"3그룹","p":[{"s":"인제남초등학교","m":"유기원","r":"학부모"},{"s":"인제남초등학교","m":"유시우","r":"학생"}]},{"n":24,"e":"M","l":"고등","g":"3그룹","p":[{"s":"기린고등학교","m":"양지석","r":"교사"},{"s":"기린고등학교","m":"박은","r":"학생"}]},{"n":25,"e":"M","l":"고등","g":"3그룹","p":[{"s":"원통고등학교","m":"김한별","r":"교사"},{"s":"원통고등학교","m":"홍현준","r":"학생"}]},{"n":26,"e":"M","l":"고등","g":"3그룹","p":[{"s":"원통고등학교","m":"김재천","r":"교사"},{"s":"원통고등학교","m":"이한희","r":"학생"}]},{"n":27,"e":"M","l":"고등","g":"3그룹","p":[{"s":"원통고등학교","m":"김희수","r":"학부모"},{"s":"원통고등학교","m":"김이재","r":"학생"}]},{"n":28,"e":"M","l":"고등","g":"3그룹","p":[{"s":"인제고등학교","m":"장원석","r":"교사"},{"s":"인제고등학교","m":"백승원","r":"학생"}]},{"n":29,"e":"M","l":"고등","g":"3그룹","p":[{"s":"교육지원청","m":"원구은","r":"교육지원청"},{"s":"기린고등학교","m":"안유성","r":"학생"}]},{"n":30,"e":"M","l":"중고등","g":"혼합그룹","p":[{"s":"신남중학교","m":"김상규","r":"교사"},{"s":"신남중학교","m":"이지오","r":"학생"}]},{"n":31,"e":"M","l":"중고등","g":"혼합그룹","p":[{"s":"기린고등학교","m":"김범수","r":"교사"},{"s":"기린고등학교","m":"안혜성","r":"학생"}]},{"n":32,"e":"M","l":"중고등","g":"혼합그룹","p":[{"s":"원통고등학교","m":"신승호","r":"교장"},{"s":"원통고등학교","m":"허예준","r":"학생"}]},{"n":33,"e":"M","l":"중고등","g":"혼합그룹","p":[{"s":"원통고등학교","m":"김동은","r":"교사"},{"s":"원통고등학교","m":"조경훈","r":"학생"}]},{"n":34,"e":"M","l":"초등","g":"4그룹","p":[{"s":"용대초등학교","m":"김효종","r":"학부모"},{"s":"용대초등학교","m":"김태현","r":"학생"}]},{"n":35,"e":"M","l":"초등","g":"4그룹","p":[{"s":"용대초등학교","m":"홍성복","r":"교사"},{"s":"용대초등학교","m":"이승주","r":"학생"}]},{"n":36,"e":"M","l":"초등","g":"4그룹","p":[{"s":"용대초등학교","m":"권덕순","r":"학부모"},{"s":"용대초등학교","m":"권용현","r":"학생"}]},{"n":37,"e":"M","l":"초등","g":"4그룹","p":[{"s":"용대초등학교","m":"전상훈","r":"학부모"},{"s":"용대초등학교","m":"전윤후","r":"학생"}]},{"n":38,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제초등학교","m":"이승현","r":"교사"},{"s":"인제초등학교","m":"박재이","r":"학생"}]},{"n":39,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제초등학교","m":"정병인","r":"교사"},{"s":"인제초등학교","m":"이주상","r":"학생"}]},{"n":40,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제초등학교","m":"심규순","r":"학부모"},{"s":"인제초등학교","m":"심원용","r":"학생"}]},{"n":41,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제초등학교","m":"서진우","r":"학부모"},{"s":"인제초등학교","m":"서은우","r":"학생"}]},{"n":42,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제초등학교","m":"김영록","r":"교사"},{"s":"인제초등학교","m":"최시우","r":"학생"}]},{"n":43,"e":"M","l":"초등","g":"4그룹","p":[{"s":"교육지원청","m":"박진태","r":"교육지원청"},{"s":"인제초등학교","m":"이태석","r":"학생"}]},{"n":44,"e":"M","l":"초등","g":"4그룹","p":[{"s":"교육지원청","m":"최기환","r":"교육지원청"},{"s":"인제초등학교","m":"박상욱","r":"학생"}]},{"n":45,"e":"M","l":"초등","g":"4그룹","p":[{"s":"교육지원청","m":"김남규","r":"교육지원청"},{"s":"서화초등학교","m":"황서준","r":"학생"}]},{"n":46,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제남초등학교","m":"박기범","r":"학부모"},{"s":"인제남초등학교","m":"박유빈","r":"학생"}]},{"n":47,"e":"M","l":"초등","g":"4그룹","p":[{"s":"인제남초등학교","m":"김장웅","r":"학부모"},{"s":"인제남초등학교","m":"김태윤","r":"학생"}]},{"n":48,"e":"M","l":"초등","g":"4그룹","p":[{"s":"한계초등학교","m":"이상석","r":"부"},{"s":"한계초등학교","m":"이지한","r":"학생"}]},{"n":49,"e":"M","l":"중등","g":"4그룹","p":[{"s":"원통중학교","m":"이철기","r":"교감"},{"s":"원통중학교","m":"최유민","r":"학생"}]},{"n":50,"e":"M","l":"중등","g":"4그룹","p":[{"s":"교육지원청","m":"전병훈","r":"교육지원청"},{"s":"서화중학교","m":"박지후","r":"학생"}]},{"n":51,"e":"M","l":"중등","g":"4그룹","p":[{"s":"원통중학교","m":"이병주","r":"교사"},{"s":"원통중학교","m":"박민중","r":"학생"}]},{"n":52,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"신남중학교","m":"박형철","r":"학부모"},{"s":"신남중학교","m":"박가애","r":"학생"}]},{"n":53,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"신남중학교","m":"김영실","r":"교사"},{"s":"신남중학교","m":"박지애","r":"학생"}]},{"n":54,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"원통중학교","m":"김신애","r":"교사"},{"s":"원통중학교","m":"조민혁","r":"학생"}]},{"n":55,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"교육지원청","m":"황선영","r":"교육지원청"},{"s":"서화중학교","m":"이시우","r":"학생"}]},{"n":56,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"교육지원청","m":"김혜인","r":"교육지원청"},{"s":"서화중학교","m":"정지화","r":"학생"}]},{"n":57,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"서화중학교","m":"김미정","r":"교무행정사"},{"s":"서화중학교","m":"김대건","r":"학생"}]},{"n":58,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"원통고등학교","m":"유용진","r":"학부모"},{"s":"원통고등학교","m":"유수진","r":"학생"}]},{"n":59,"e":"X","l":"중고등","g":"5그룹","p":[{"s":"원통고등학교","m":"권희송","r":"교사"},{"s":"원통고등학교","m":"장영재","r":"학생"}]},{"n":60,"e":"X","l":"초등","g":"6그룹","p":[{"s":"용대초등학교","m":"안용희","r":"학부모"},{"s":"용대초등학교","m":"김하진","r":"학생"}]},{"n":61,"e":"X","l":"초등","g":"6그룹","p":[{"s":"용대초등학교","m":"박주연","r":"학부모"},{"s":"용대초등학교","m":"이태윤","r":"학생"}]},{"n":62,"e":"X","l":"초등","g":"6그룹","p":[{"s":"용대초등학교","m":"송은희","r":"교사"},{"s":"용대초등학교","m":"최진우","r":"학생"}]},{"n":63,"e":"X","l":"초등","g":"6그룹","p":[{"s":"용대초등학교","m":"이명희","r":"교직원"},{"s":"용대초등학교","m":"이노하","r":"학생"}]},{"n":64,"e":"X","l":"초등","g":"6그룹","p":[{"s":"용대초등학교","m":"김예림","r":"교사"},{"s":"용대초등학교","m":"백이안","r":"학생"}]},{"n":65,"e":"X","l":"초등","g":"6그룹","p":[{"s":"인제초등학교","m":"장동희","r":"학부모"},{"s":"인제초등학교","m":"장도윤","r":"학생"}]},{"n":66,"e":"X","l":"초등","g":"6그룹","p":[{"s":"인제초등학교","m":"고은수","r":"교사"},{"s":"인제초등학교","m":"최준우","r":"학생"}]},{"n":67,"e":"X","l":"초등","g":"6그룹","p":[{"s":"인제초등학교","m":"심경화","r":"학부모"},{"s":"인제초등학교","m":"이학준","r":"학생"}]},{"n":68,"e":"X","l":"초등","g":"6그룹","p":[{"s":"인제초등학교","m":"장희은","r":"교사"},{"s":"인제초등학교","m":"김다담","r":"학생"}]},{"n":69,"e":"X","l":"초등","g":"6그룹","p":[{"s":"인제초등학교","m":"김성은","r":"교사"},{"s":"인제초등학교","m":"이민수","r":"학생"}]},{"n":70,"e":"X","l":"초등","g":"6그룹","p":[{"s":"인제초등학교","m":"엄혜영","r":"교사"},{"s":"인제초등학교","m":"조세빈","r":"학생"}]},{"n":71,"e":"X","l":"초등","g":"6그룹","p":[{"s":"교육지원청","m":"김연희","r":"교육지원청"},{"s":"인제초등학교","m":"정아인","r":"학생"}]},{"n":72,"e":"X","l":"초등","g":"6그룹","p":[{"s":"월학초등학교","m":"최준호","r":"교사"},{"s":"월학초등학교","m":"백시온","r":"학생"}]},{"n":73,"e":"X","l":"초등","g":"6그룹","p":[{"s":"월학초등학교","m":"심명섭","r":"교장"},{"s":"월학초등학교","m":"현경희","r":"학생"}]},{"n":74,"e":"X","l":"중등","g":"6그룹","p":[{"s":"인제중학교","m":"김보민","r":"교사"},{"s":"인제중학교","m":"김은주","r":"학생"}]},{"n":75,"e":"X","l":"중등","g":"6그룹","p":[{"s":"인제중학교","m":"이지섭","r":"학생"},{"s":"인제중학교","m":"박현주","r":"학부모"}]},{"n":76,"e":"X","l":"중등","g":"6그룹","p":[{"s":"교육지원청","m":"김주헌","r":"교육지원청"},{"s":"서화중학교","m":"김민정","r":"학생"}]},{"n":77,"e":"X","l":"중등","g":"6그룹","p":[{"s":"원통중학교","m":"오명종","r":"교사"},{"s":"원통중학교","m":"조하윤","r":"학생"}]},{"n":78,"e":"X","l":"고등","g":"6그룹","p":[{"s":"기린고등학교","m":"김동건","r":"교사"},{"s":"기린고등학교","m":"변진서","r":"학생"}]},{"n":79,"e":"X","l":"고등","g":"6그룹","p":[{"s":"기린고등학교","m":"선주용","r":"교사"},{"s":"기린고등학교","m":"박하영","r":"학생"}]},{"n":80,"e":"X","l":"고등","g":"6그룹","p":[{"s":"원통고등학교","m":"김남희","r":"교사"},{"s":"원통고등학교","m":"심호현","r":"학생"}]},{"n":81,"e":"X","l":"고등","g":"6그룹","p":[{"s":"원통고등학교","m":"조윤식","r":"교사"},{"s":"원통고등학교","m":"고나린","r":"학생"}]},{"n":82,"e":"X","l":"고등","g":"6그룹","p":[{"s":"인제고등학교","m":"배지원","r":"교사"},{"s":"인제고등학교","m":"전제하","r":"학생"}]},{"n":83,"e":"X","l":"고등","g":"6그룹","p":[{"s":"인제고등학교","m":"김현국","r":"교사"},{"s":"인제고등학교","m":"김도연","r":"학생"}]}];
-const EN={M:'남복',F:'여복',X:'혼복'}, EF={M:'남자복식',F:'여자복식',X:'혼합복식'};
-const LVS=['초등','초중등','중등','중고등','고등'];
-const roleCls=r=>r==='학생'?'stu':r==='학부모'||r==='부'?'par':r==='교육지원청'?'off':(r==='교장'||r==='교감')?'adm':'tea';
-const roleKey=r=>r==='부'?'학부모':['교무행정사','전문상담사','스포츠강사'].includes(r)?'교직원':r;
-const state={q:'',school:'',lv:'',e:'',g:'',role:'',view:'school'};
+const T=[{"n":1,"e":"F","l":"중등","g":"1그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"김누리","s":"원통중학교","r":"교사"},{"m":"김선아","s":"원통중학교","r":"학생"}]},{"n":2,"e":"F","l":"중등","g":"1그룹","pl":0,"rm":"","p":[{"m":"김슬예","s":"서화중학교","r":"교사"},{"m":"이다경","s":"서화중학교","r":"학생"}]},{"n":3,"e":"F","l":"중등","g":"1그룹","pl":0,"rm":"","p":[{"m":"백미경","s":"서화중학교","r":"교사"},{"m":"김애란","s":"서화중학교","r":"학생"}]},{"n":4,"e":"F","l":"초중등","g":"혼합그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"송정은","s":"인제남초등학교","r":"스포츠강사"},{"m":"김담원","s":"인제남초등학교","r":"학생"}]},{"n":5,"e":"F","l":"초중등","g":"혼합그룹","pl":0,"rm":"","p":[{"m":"이소람","s":"인제중학교","r":"교사"},{"m":"심서현","s":"인제중학교","r":"학생"}]},{"n":6,"e":"F","l":"초중등","g":"혼합그룹","pl":0,"rm":"","p":[{"m":"김도현","s":"원통중학교","r":"교사"},{"m":"정윤솔","s":"원통중학교","r":"학생"}]},{"n":7,"e":"F","l":"초중등","g":"혼합그룹","pl":0,"rm":"","p":[{"m":"이수현","s":"원통중학교","r":"교사"},{"m":"반수진","s":"원통중학교","r":"학생"}]},{"n":8,"e":"F","l":"초등","g":"2그룹","pl":1,"rm":"2개조 편성(무작위)/조별 1,2위 결선토너먼트/1위, 2위, 공동3위 시상","p":[{"m":"변선우","s":"인제초등학교","r":"교사"},{"m":"윤설아","s":"인제초등학교","r":"학생"}]},{"n":9,"e":"F","l":"초등","g":"2그룹","pl":1,"rm":"","p":[{"m":"박소연","s":"인제초등학교","r":"교사"},{"m":"김아랑","s":"인제초등학교","r":"학생"}]},{"n":10,"e":"F","l":"초등","g":"2그룹","pl":1,"rm":"","p":[{"m":"신경미","s":"용대초등학교","r":"학부모"},{"m":"이은서","s":"용대초등학교","r":"학생"}]},{"n":11,"e":"F","l":"초등","g":"2그룹","pl":1,"rm":"","p":[{"m":"이혜경","s":"용대초등학교","r":"학부모"},{"m":"박지우","s":"용대초등학교","r":"학생"}]},{"n":12,"e":"F","l":"초등","g":"2그룹","pl":2,"rm":"","p":[{"m":"이정윤","s":"인제초등학교","r":"교사"},{"m":"심소율","s":"인제초등학교","r":"학생"}]},{"n":13,"e":"F","l":"초등","g":"2그룹","pl":2,"rm":"","p":[{"m":"김영이","s":"인제초등학교","r":"교사"},{"m":"박수아","s":"인제초등학교","r":"학생"}]},{"n":14,"e":"F","l":"초등","g":"2그룹","pl":2,"rm":"","p":[{"m":"이다영","s":"인제초등학교","r":"교사"},{"m":"장서윤","s":"인제초등학교","r":"학생"}]},{"n":15,"e":"F","l":"초등","g":"2그룹","pl":2,"rm":"","p":[{"m":"김의재","s":"용대초등학교","r":"학부모"},{"m":"심민솔","s":"용대초등학교","r":"학생"}]},{"n":16,"e":"F","l":"고등","g":"2그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"김현진","s":"원통고등학교","r":"교감"},{"m":"송채은","s":"원통고등학교","r":"학생"}]},{"n":17,"e":"F","l":"고등","g":"2그룹","pl":0,"rm":"","p":[{"m":"박재연","s":"원통고등학교","r":"교사"},{"m":"박진서","s":"원통고등학교","r":"학생"}]},{"n":18,"e":"F","l":"고등","g":"2그룹","pl":0,"rm":"","p":[{"m":"한옥란","s":"인제고등학교","r":"교장"},{"m":"한혜원","s":"인제고등학교","r":"학생"}]},{"n":19,"e":"F","l":"고등","g":"2그룹","pl":0,"rm":"","p":[{"m":"심혜은","s":"인제고등학교","r":"전문상담사"},{"m":"한하랑","s":"인제고등학교","r":"학생"}]},{"n":20,"e":"M","l":"초등","g":"3그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"김종안","s":"인제초등학교","r":"교사"},{"m":"김영민","s":"인제초등학교","r":"학생"}]},{"n":21,"e":"M","l":"초등","g":"3그룹","pl":0,"rm":"","p":[{"m":"김종호","s":"인제남초등학교","r":"교감"},{"m":"김병훈","s":"인제남초등학교","r":"학생"}]},{"n":22,"e":"M","l":"초등","g":"3그룹","pl":0,"rm":"","p":[{"m":"진태선","s":"월학초등학교","r":"교사"},{"m":"허남현","s":"월학초등학교","r":"학생"}]},{"n":23,"e":"M","l":"초등","g":"3그룹","pl":0,"rm":"","p":[{"m":"유기원","s":"인제남초등학교","r":"학부모"},{"m":"유시우","s":"인제남초등학교","r":"학생"}]},{"n":24,"e":"M","l":"고등","g":"3그룹","pl":1,"rm":"2개조 편성(무작위)/조별 1,2위 결선토너먼트/1위, 2위, 공동3위 시상","p":[{"m":"양지석","s":"기린고등학교","r":"교사"},{"m":"박은","s":"기린고등학교","r":"학생"}]},{"n":25,"e":"M","l":"고등","g":"3그룹","pl":1,"rm":"","p":[{"m":"김한별","s":"원통고등학교","r":"교사"},{"m":"홍현준","s":"원통고등학교","r":"학생"}]},{"n":26,"e":"M","l":"고등","g":"3그룹","pl":1,"rm":"","p":[{"m":"김희수","s":"원통고등학교","r":"학부모"},{"m":"김이재","s":"원통고등학교","r":"학생"}]},{"n":27,"e":"M","l":"고등","g":"3그룹","pl":2,"rm":"","p":[{"m":"김재천","s":"원통고등학교","r":"교사"},{"m":"이한희","s":"원통고등학교","r":"학생"}]},{"n":28,"e":"M","l":"고등","g":"3그룹","pl":2,"rm":"","p":[{"m":"장원석","s":"인제고등학교","r":"교사"},{"m":"백승원","s":"인제고등학교","r":"학생"}]},{"n":29,"e":"M","l":"고등","g":"3그룹","pl":2,"rm":"","p":[{"m":"원구은","s":"교육지원청","r":"교육지원청"},{"m":"안유성","s":"기린고등학교","r":"학생"}]},{"n":30,"e":"M","l":"중고등","g":"혼합그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"김상규","s":"신남중학교","r":"교사"},{"m":"황하람","s":"신남중학교","r":"학생"}]},{"n":31,"e":"M","l":"중고등","g":"혼합그룹","pl":0,"rm":"","p":[{"m":"김범수","s":"기린고등학교","r":"교사"},{"m":"안혜성","s":"기린고등학교","r":"학생"}]},{"n":32,"e":"M","l":"중고등","g":"혼합그룹","pl":0,"rm":"","p":[{"m":"신승호","s":"원통고등학교","r":"교장"},{"m":"허예준","s":"원통고등학교","r":"학생"}]},{"n":33,"e":"M","l":"중고등","g":"혼합그룹","pl":0,"rm":"","p":[{"m":"김동은","s":"원통고등학교","r":"교사"},{"m":"조경훈","s":"원통고등학교","r":"학생"}]},{"n":34,"e":"M","l":"초등","g":"4그룹","pl":1,"rm":"4개조 편성(무작위)/조별 1위 결선토너먼트/1위, 2위, 공동3위 시상","p":[{"m":"김효종","s":"용대초등학교","r":"학부모"},{"m":"김태현","s":"용대초등학교","r":"학생"}]},{"n":35,"e":"M","l":"초등","g":"4그룹","pl":1,"rm":"","p":[{"m":"이승현","s":"인제초등학교","r":"교사"},{"m":"박재이","s":"인제초등학교","r":"학생"}]},{"n":36,"e":"M","l":"초등","g":"4그룹","pl":1,"rm":"","p":[{"m":"김영록","s":"인제초등학교","r":"교사"},{"m":"최시우","s":"인제초등학교","r":"학생"}]},{"n":37,"e":"M","l":"초등","g":"4그룹","pl":1,"rm":"","p":[{"m":"박기범","s":"인제남초등학교","r":"학부모"},{"m":"박유빈","s":"인제남초등학교","r":"학생"}]},{"n":38,"e":"M","l":"초등","g":"4그룹","pl":2,"rm":"","p":[{"m":"홍성복","s":"용대초등학교","r":"교사"},{"m":"이승주","s":"용대초등학교","r":"학생"}]},{"n":39,"e":"M","l":"초등","g":"4그룹","pl":2,"rm":"","p":[{"m":"정병인","s":"인제초등학교","r":"교사"},{"m":"이주상","s":"인제초등학교","r":"학생"}]},{"n":40,"e":"M","l":"초등","g":"4그룹","pl":2,"rm":"","p":[{"m":"박진태","s":"교육지원청","r":"교육지원청"},{"m":"이태석","s":"인제초등학교","r":"학생"}]},{"n":41,"e":"M","l":"초등","g":"4그룹","pl":2,"rm":"","p":[{"m":"김장웅","s":"인제남초등학교","r":"학부모"},{"m":"김태윤","s":"인제남초등학교","r":"학생"}]},{"n":42,"e":"M","l":"초등","g":"4그룹","pl":3,"rm":"","p":[{"m":"권덕순","s":"용대초등학교","r":"학부모"},{"m":"권용현","s":"용대초등학교","r":"학생"}]},{"n":43,"e":"M","l":"초등","g":"4그룹","pl":3,"rm":"","p":[{"m":"심규순","s":"인제초등학교","r":"학부모"},{"m":"심원용","s":"인제초등학교","r":"학생"}]},{"n":44,"e":"M","l":"초등","g":"4그룹","pl":3,"rm":"","p":[{"m":"최기환","s":"교육지원청","r":"교육지원청"},{"m":"박상욱","s":"인제초등학교","r":"학생"}]},{"n":45,"e":"M","l":"초등","g":"4그룹","pl":3,"rm":"","p":[{"m":"이상석","s":"한계초등학교","r":"부"},{"m":"이지한","s":"한계초등학교","r":"학생"}]},{"n":46,"e":"M","l":"초등","g":"4그룹","pl":4,"rm":"","p":[{"m":"전상훈","s":"용대초등학교","r":"학부모"},{"m":"전윤후","s":"용대초등학교","r":"학생"}]},{"n":47,"e":"M","l":"초등","g":"4그룹","pl":4,"rm":"","p":[{"m":"서진우","s":"인제초등학교","r":"학부모"},{"m":"서은우","s":"인제초등학교","r":"학생"}]},{"n":48,"e":"M","l":"초등","g":"4그룹","pl":4,"rm":"","p":[{"m":"김남규","s":"교육지원청","r":"교육지원청"},{"m":"황서준","s":"서화초등학교","r":"학생"}]},{"n":49,"e":"M","l":"중등","g":"3그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"이철기","s":"원통중학교","r":"교감"},{"m":"최유민","s":"원통중학교","r":"학생"}]},{"n":50,"e":"M","l":"중등","g":"3그룹","pl":0,"rm":"","p":[{"m":"전병훈","s":"교육지원청","r":"교육지원청"},{"m":"박지후","s":"서화중학교","r":"학생"}]},{"n":51,"e":"M","l":"중등","g":"3그룹","pl":0,"rm":"","p":[{"m":"이병주","s":"원통중학교","r":"교사"},{"m":"박민중","s":"원통중학교","r":"학생"}]},{"n":52,"e":"X","l":"중고등","g":"5그룹","pl":1,"rm":"3개조 편성(무작위)/조별 1위 결선토너먼트 부전승 추첨 후 본선/1위, 2위, 3위 시상","p":[{"m":"박형철","s":"신남중학교","r":"학부모"},{"m":"박가애","s":"신남중학교","r":"학생"}]},{"n":53,"e":"X","l":"중고등","g":"5그룹","pl":1,"rm":"","p":[{"m":"김미정","s":"서화중학교","r":"교무행정사"},{"m":"김대건","s":"서화중학교","r":"학생"}]},{"n":54,"e":"X","l":"중고등","g":"5그룹","pl":1,"rm":"","p":[{"m":"유영진","s":"원통고등학교","r":"학부모"},{"m":"유수진","s":"원통고등학교","r":"학생"}]},{"n":55,"e":"X","l":"중고등","g":"5그룹","pl":2,"rm":"","p":[{"m":"김영실","s":"신남중학교","r":"교사"},{"m":"박지애","s":"신남중학교","r":"학생"}]},{"n":56,"e":"X","l":"중고등","g":"5그룹","pl":2,"rm":"","p":[{"m":"황선영","s":"교육지원청","r":"교육지원청"},{"m":"이시우","s":"서화중학교","r":"학생"}]},{"n":57,"e":"X","l":"중고등","g":"5그룹","pl":2,"rm":"","p":[{"m":"권희송","s":"원통고등학교","r":"교사"},{"m":"장영재","s":"원통고등학교","r":"학생"}]},{"n":58,"e":"X","l":"중고등","g":"5그룹","pl":3,"rm":"","p":[{"m":"김신애","s":"원통중학교","r":"교사"},{"m":"조민혁","s":"원통중학교","r":"학생"}]},{"n":59,"e":"X","l":"중고등","g":"5그룹","pl":3,"rm":"","p":[{"m":"김혜인","s":"교육지원청","r":"교육지원청"},{"m":"정지화","s":"서화중학교","r":"학생"}]},{"n":60,"e":"X","l":"중고등","g":"5그룹","pl":3,"rm":"","p":[{"m":"김황숙","s":"원통중학교","r":"강사"},{"m":"서민호","s":"원통중학교","r":"학생"}]},{"n":61,"e":"X","l":"초등","g":"6그룹","pl":1,"rm":"4개조 편성(무작위)/조별 1위 결선토너먼트/1위, 2위, 공동3위 시상","p":[{"m":"안용희","s":"용대초등학교","r":"학부모"},{"m":"김하진","s":"용대초등학교","r":"학생"}]},{"n":62,"e":"X","l":"초등","g":"6그룹","pl":1,"rm":"","p":[{"m":"김예림","s":"용대초등학교","r":"교사"},{"m":"백이안","s":"용대초등학교","r":"학생"}]},{"n":63,"e":"X","l":"초등","g":"6그룹","pl":1,"rm":"","p":[{"m":"장희은","s":"인제초등학교","r":"교사"},{"m":"김다담","s":"인제초등학교","r":"학생"}]},{"n":64,"e":"X","l":"초등","g":"6그룹","pl":1,"rm":"","p":[{"m":"최준호","s":"월학초등학교","r":"교사"},{"m":"백시온","s":"월학초등학교","r":"학생"}]},{"n":65,"e":"X","l":"초등","g":"6그룹","pl":2,"rm":"","p":[{"m":"박주연","s":"용대초등학교","r":"학부모"},{"m":"이태윤","s":"용대초등학교","r":"학생"}]},{"n":66,"e":"X","l":"초등","g":"6그룹","pl":2,"rm":"","p":[{"m":"장동희","s":"인제초등학교","r":"학부모"},{"m":"장도윤","s":"인제초등학교","r":"학생"}]},{"n":67,"e":"X","l":"초등","g":"6그룹","pl":2,"rm":"","p":[{"m":"김성은","s":"인제초등학교","r":"교사"},{"m":"이민수","s":"인제초등학교","r":"학생"}]},{"n":68,"e":"X","l":"초등","g":"6그룹","pl":3,"rm":"","p":[{"m":"송은희","s":"용대초등학교","r":"교사"},{"m":"최진우","s":"용대초등학교","r":"학생"}]},{"n":69,"e":"X","l":"초등","g":"6그룹","pl":3,"rm":"","p":[{"m":"고은수","s":"인제초등학교","r":"교사"},{"m":"최준우","s":"인제초등학교","r":"학생"}]},{"n":70,"e":"X","l":"초등","g":"6그룹","pl":3,"rm":"","p":[{"m":"엄혜영","s":"인제초등학교","r":"교사"},{"m":"조세빈","s":"인제초등학교","r":"학생"}]},{"n":71,"e":"X","l":"초등","g":"6그룹","pl":4,"rm":"","p":[{"m":"이명희","s":"용대초등학교","r":"교직원"},{"m":"이노하","s":"용대초등학교","r":"학생"}]},{"n":72,"e":"X","l":"초등","g":"6그룹","pl":4,"rm":"","p":[{"m":"심경화","s":"인제초등학교","r":"학부모"},{"m":"이학준","s":"인제초등학교","r":"학생"}]},{"n":73,"e":"X","l":"초등","g":"6그룹","pl":4,"rm":"","p":[{"m":"김연희","s":"교육지원청","r":"교육지원청"},{"m":"정아인","s":"인제초등학교","r":"학생"}]},{"n":74,"e":"X","l":"초등","g":"6그룹","pl":4,"rm":"","p":[{"m":"심명섭","s":"월학초등학교","r":"교장"},{"m":"현경희","s":"월학초등학교","r":"학생"}]},{"n":75,"e":"X","l":"중등","g":"6그룹","pl":0,"rm":"풀리그/1,2,3위 시상","p":[{"m":"김보민","s":"인제중학교","r":"교사"},{"m":"김은주","s":"인제중학교","r":"학생"}]},{"n":76,"e":"X","l":"중등","g":"6그룹","pl":0,"rm":"","p":[{"m":"이지섭","s":"인제중학교","r":"학생"},{"m":"박현주","s":"인제중학교","r":"학부모"}]},{"n":77,"e":"X","l":"중등","g":"6그룹","pl":0,"rm":"","p":[{"m":"김주헌","s":"교육지원청","r":"교육지원청"},{"m":"김민정","s":"서화중학교","r":"학생"}]},{"n":78,"e":"X","l":"중등","g":"6그룹","pl":0,"rm":"","p":[{"m":"오명종","s":"원통중학교","r":"교사"},{"m":"조하윤","s":"원통중학교","r":"학생"}]},{"n":79,"e":"X","l":"고등","g":"6그룹","pl":1,"rm":"2개조 편성(무작위)/조별 1,2위 결선토너먼트/1위, 2위, 공동3위 시상","p":[{"m":"김동건","s":"기린고등학교","r":"교사"},{"m":"변진서","s":"기린고등학교","r":"학생"}]},{"n":80,"e":"X","l":"고등","g":"6그룹","pl":1,"rm":"","p":[{"m":"김남희","s":"원통고등학교","r":"교사"},{"m":"심호현","s":"원통고등학교","r":"학생"}]},{"n":81,"e":"X","l":"고등","g":"6그룹","pl":1,"rm":"","p":[{"m":"배지원","s":"인제고등학교","r":"교사"},{"m":"전제하","s":"인제고등학교","r":"학생"}]},{"n":82,"e":"X","l":"고등","g":"6그룹","pl":2,"rm":"","p":[{"m":"선주용","s":"기린고등학교","r":"교사"},{"m":"박하영","s":"기린고등학교","r":"학생"}]},{"n":83,"e":"X","l":"고등","g":"6그룹","pl":2,"rm":"","p":[{"m":"조윤식","s":"원통고등학교","r":"교사"},{"m":"고나린","s":"원통고등학교","r":"학생"}]},{"n":84,"e":"X","l":"고등","g":"6그룹","pl":2,"rm":"","p":[{"m":"김현국","s":"인제고등학교","r":"교사"},{"m":"김도연","s":"인제고등학교","r":"학생"}]},{"n":85,"e":"X","l":"고등","g":"6그룹","pl":2,"rm":"","p":[{"m":"한인호","s":"인제고등학교","r":"교사"},{"m":"최유희","s":"인제고등학교","r":"학생"}]}];
+const EF={M:'남자복식',F:'여자복식',X:'혼합복식'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const schools=[...new Set(TEAMS.flatMap(t=>t.p.map(x=>x.s)))].sort((a,b)=>{
- const o=s=>s==='교육지원청'?99:LVS.indexOf(s.includes('초등')?'초등':s.includes('중')?'중등':'고등');
- return o(a)-o(b)||a.localeCompare(b,'ko')});
-// team's home school = school of the student
-TEAMS.forEach(t=>{const st=t.p.find(x=>x.r==='학생'||x.r==='학부모'&&false)||t.p[1];t.home=st.s;t.sch=[...new Set(t.p.map(x=>x.s))]});
+const roleCls=r=>r==='학생'?'stu':(r==='학부모'||r==='부')?'par':r==='교육지원청'?'off':(r==='교장'||r==='교감')?'adm':'tea';
+const roleTxt=r=>r==='부'?'학부모':r;
+const roleKey=r=>({stu:'학생',par:'학부모',tea:'교사·교직원',adm:'교장·교감',off:'교육지원청'})[roleCls(r)];
+const short=s=>s.replace('초등학교','초').replace('중학교','중').replace('고등학교','고').replace('교육지원청','교육청');
+const LV=t=>new Set(t.l==='초중등'?['초등','중등']:t.l==='중고등'?['중등','고등']:[t.l]);
+const tl=t=>`${short(t.p[0].s)} ${t.p[0].m}·${t.p[1].m}`;
+const byN={};T.forEach(t=>byN[t.n]=t);
+
+/* divisions */
+const DIVS=[],dm={};
+T.forEach(t=>{const k=[t.e,t.l,t.g].join('|');let d=dm[k];if(!d){d=dm[k]={k,e:t.e,l:t.l,g:t.g,teams:[],rm:''};DIVS.push(d)}d.teams.push(t);if(t.rm&&!d.rm)d.rm=t.rm;t.d=d});
+const mc=n=>n*(n-1)/2;
+DIVS.forEach(d=>{
+ d.name=`${d.l} ${EF[d.e]} ${d.g}`;
+ d.np=Math.max(...d.teams.map(t=>t.pl));d.league=d.np===0;
+ const parts=d.rm.split('/');d.award=(parts[parts.length-1]||'').trim();
+ const m=d.rm.match(/조별\s*([\d,\s]+)위/);d.adv=m?m[1].split(',').filter(x=>x.trim()).length:0;
+ d.bye=/부전승/.test(d.rm);
+ d.pools=[];for(let i=1;i<=d.np;i++)d.pools.push(d.teams.filter(t=>t.pl===i));
+ d.rrN=d.league?mc(d.teams.length):d.pools.reduce((a,p)=>a+mc(p.length),0);
+ if(!d.league){
+  if(d.np===2&&d.adv===2){d.sf=[['1조 1위','2조 2위'],['1조 2위','2조 1위']];d.koN=3}
+  else if(d.np===4){d.sf=[['1조 1위','2조 1위'],['3조 1위','4조 1위']];d.koN=3}
+  else if(d.np===3&&d.bye){d.sf=[['B조 1위','C조 1위']];d.byeSlot='A조 1위';d.koN=2}
+  else {d.sf=[];d.koN=0}
+ }else d.koN=0;
+ d.total=d.rrN+d.koN;
+ d.ruleTxt=d.league?`${d.teams.length}팀 단일 풀리그 — 모든 팀과 1경기씩 겨뤄 순위를 정합니다.`
+  :d.np===3?`${d.np}개 조 편성(무작위) → 각 조 1위가 결선 토너먼트 진출. 조 1위 3팀을 추첨해 A·B·C조를 정하고, A조 1위는 부전승으로 결승에 직행합니다.`
+  :`${d.np}개 조 편성(무작위) → 조별 풀리그 후 ${d.adv===2?'조 1·2위':'조 1위'}가 결선 토너먼트(준결승→결승) 진출.`;
+});
+const rounds=list=>{const a=list.slice();if(a.length%2)a.push(null);const n=a.length,R=[];for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x&&y)m.push([x,y])}R.push(m);a.splice(1,0,a.pop())}return R};
+const lk=t=>`<button class="lk" data-open="${t.n}">${esc(tl(t))}</button>`;
+
+/* bracket svg */
+function bracket(d,hp){
+ if(!d.sf||!d.sf.length)return '';
+ const three=!!d.byeSlot;
+ const ys=three?[14,48,152]:[14,48,118,152];
+ const slots=three?[d.sf[0][0],d.sf[0][1],d.byeSlot]:[...d.sf[0],...d.sf[1]];
+ const hit=s=>{if(!hp)return false;if(three)return true;return s.startsWith(hp+'조')};
+ let o='<svg class="br" viewBox="0 0 520 196" role="img" aria-label="결선 토너먼트 대진표">';
+ const cy=i=>ys[i]+13;
+ slots.forEach((s,i)=>{o+=`<rect class="sl ${hit(s)?'hl':''}" x="4" y="${ys[i]}" width="112" height="26" rx="7"/><text x="60" y="${ys[i]+17}" text-anchor="middle">${esc(s)}</text>`});
+ const sfy=three?[(cy(0)+cy(1))/2]:[(cy(0)+cy(1))/2,(cy(2)+cy(3))/2];
+ const fy=three?(sfy[0]+cy(2))/2:(sfy[0]+sfy[1])/2;
+ const sx=176,fx=320;
+ if(three){o+=`<path d="M116 ${cy(0)}H146V${sfy[0]}H${sx}M116 ${cy(1)}H146V${sfy[0]}"/>`;o+=`<path d="M116 ${cy(2)}H${fx-24}V${fy}H${fx}"/>`;o+=`<path d="M${sx+90} ${sfy[0]}H${fx-24}V${fy}"/>`}
+ else{o+=`<path d="M116 ${cy(0)}H146V${sfy[0]}H${sx}M116 ${cy(1)}H146V${sfy[0]}M116 ${cy(2)}H146V${sfy[1]}H${sx}M116 ${cy(3)}H146V${sfy[1]}"/>`;o+=`<path d="M${sx+90} ${sfy[0]}H${fx-24}V${fy}H${fx}M${sx+90} ${sfy[1]}H${fx-24}V${fy}"/>`}
+ sfy.forEach(y=>{o+=`<rect class="sl" x="${sx}" y="${y-13}" width="90" height="26" rx="7"/><text x="${sx+45}" y="${y+4}" text-anchor="middle">준결승</text>`});
+ o+=`<rect class="fn" x="${fx}" y="${fy-15}" width="80" height="30" rx="8"/><text x="${fx+40}" y="${fy+5}" text-anchor="middle">결승</text>`;
+ o+=`<path d="M${fx+80} ${fy}H${fx+110}"/><text x="${fx+116}" y="${fy+4}">🏆 우승</text>`;
+ if(three)o+=`<text class="cap" x="4" y="${ys[2]+44}">※ A·B·C조는 각 조 1위 추첨 후 결정</text>`;
+ return o+'</svg>';
+}
+
+/* person path text */
+function pathInfo(t){
+ const d=t.d;
+ if(d.league)return `<div class="path"><b>${d.teams.length}팀 단일 풀리그</b><br>${esc(d.award)} · 이 부문 전체 ${d.rrN}경기</div>`;
+ const poolTxt=`<b>${t.pl}조</b> (${d.pools[t.pl-1].length}팀 풀리그, 조 안에서 ${d.pools[t.pl-1].length-1}경기)`;
+ let adv;
+ if(d.np===2)adv=`조 <b>1·2위</b>가 준결승 진출 → ${d.sf.map(s=>s.join(' vs ')).join(', ')}`;
+ else if(d.np===4)adv=`조 <b>1위</b>만 준결승 진출 → ${d.sf.map(s=>s.join(' vs ')).join(', ')}`;
+ else adv=`조 <b>1위</b>가 결선 진출 → 1위 3팀 추첨 후 A조(부전승·결승 직행), B조 vs C조 준결승`;
+ return `<div class="path"><ol><li>${poolTxt}</li><li>${adv}</li><li>준결승 승자끼리 결승 → ${esc(d.award)}</li></ol></div>`;
+}
+
+/* dialog */
+let hiP=-1;
+function openTeam(n,i){
+ const t=byN[n];if(!t)return;const d=t.d;
+ $('#dt').textContent=tl(t).replace(/^/,'');
+ $('#ds').textContent=`No.${t.n} · ${d.name}${t.pl?' · '+t.pl+'조':''}`;
+ let h='<h3>우리 팀</h3>'+t.p.map((x,j)=>`<div class="p ${i===j?'hit':''}"><div><div class="nm">${esc(x.m)}</div><div class="sc">${esc(x.s)}</div></div><span class="role r-${roleCls(x.r)}">${esc(roleTxt(x.r))}</span></div>`).join('');
+ h+=`<h3>대회 방식</h3><div class="fmt">${esc(d.ruleTxt)}<br><small>이 부문 총 ${d.total}경기 (리그 ${d.rrN}${d.koN?` + 토너먼트 ${d.koN}`:''})</small></div>`;
+ const pool=d.league?d.teams:d.pools[t.pl-1];
+ h+=`<h3>${d.league?'같은 풀리그 팀':t.pl+'조 — 같은 조 팀'}</h3><div class="opp">${pool.filter(x=>x!==t).map(x=>lk(x).replace('class="lk"','')).join('').replace(/<button data-open/g,'<button data-open')}</div>`;
+ h+=`<h3>내 리그 경기 (${pool.length-1}경기)</h3><ul class="rr">`+pool.filter(x=>x!==t).map((x,k)=>`<li><span class="rd">경기${k+1}</span>${esc(tl(t))}<span class="vs">vs</span>${lk(x)}</li>`).join('')+'</ul>';
+ h+=`<h3>조 전체 리그 대진</h3><ul class="rr">`+rounds(pool).map((r,ri)=>`<li><span class="rd">${ri+1}라운드</span>`+r.map(m=>`${lk(m[0])}<span class="vs">vs</span>${lk(m[1])}`).join('<br><span class="rd"></span>')+'</li>').join('')+'</ul><small style="color:var(--mute)">라운드는 대진 조합 예시이며, 실제 경기 순서는 현장에서 안내됩니다.</small>';
+ h+='<h3>진출 경로</h3>'+pathInfo(t);
+ if(!d.league)h+='<h3>결선 토너먼트</h3>'+bracket(d,t.pl);
+ $('#db').innerHTML=h;
+ const dlg=$('#dlg');if(!dlg.open)dlg.showModal();
+ try{history.replaceState(null,'','#t'+n)}catch(e){}
+}
+$('#dx').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#dlg').addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-open]');if(b){openTeam(+b.dataset.open);return}
+ const c=e.target.closest('.team');if(c){const p=e.target.closest('.p');openTeam(+c.dataset.n,p?+p.dataset.i:-1)}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('team')){e.preventDefault();openTeam(+e.target.dataset.n)}});
+
+/* filters */
+const state={q:'',school:'',lv:'',e:'',g:'',role:'',view:'school'};
+const schools=[...new Set(T.flatMap(t=>t.p.map(x=>x.s)))].sort((a,b)=>{
+ const o=s=>s==='교육지원청'?99:s.includes('초')?0:s.includes('중')?1:2;return o(a)-o(b)||a.localeCompare(b,'ko')});
 function segs(){
- const defs={lv:['초등','초중등','중등','중고등','고등'],e:['M','F','X'],g:['1그룹','2그룹','3그룹','4그룹','5그룹','6그룹','혼합그룹'],role:['학생','학부모','교사','교직원','교장','교감','교육지원청']};
+ const defs={lv:['초등','중등','고등'],e:['M','F','X'],g:['1그룹','2그룹','3그룹','4그룹','5그룹','6그룹','혼합그룹'],role:['학생','학부모','교사·교직원','교장·교감','교육지원청']};
  document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
   const mk=(v,l)=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.setAttribute('aria-pressed','false');b.onclick=()=>{state[k]=state[k]==v?'':v;render()};el.appendChild(b)};
   mk('','전체');defs[k].forEach(v=>mk(v,k==='e'?EF[v]:v))});
@@ -127,50 +304,61 @@ function segs(){
 function match(t){
  const q=state.q.trim();
  if(q&&!t.p.some(x=>x.m.includes(q)))return false;
- if(state.school&&!t.sch.includes(state.school))return false;
- if(state.lv&&t.l!==state.lv)return false;
+ if(state.school&&!t.p.some(x=>x.s===state.school))return false;
+ if(state.lv&&!LV(t).has(state.lv))return false;
  if(state.e&&t.e!==state.e)return false;
- if(state.g&&t.g!=state.g)return false;
+ if(state.g&&t.g!==state.g)return false;
  if(state.role&&!t.p.some(x=>roleKey(x.r)===state.role))return false;
  return true;
 }
 function card(t){
  const q=state.q.trim();
- return `<div class="team ${t.e}"><div class="th"><span class="no">No.${t.n}</span><span class="tag ${t.e}">${EF[t.e]}</span><span class="tag lv">${t.l} ${t.g}</span></div>`+
- t.p.map(x=>`<div class="p ${q&&x.m.includes(q)?'hit':''}"><div><div class="nm">${esc(x.m)}<span class="role r-${roleCls(x.r)}">(${esc(roleKey(x.r))})</span></div><div class="sc">${esc(x.s)}${roleKey(x.r)==='교직원' && x.r!=='교직원'?' · '+esc(x.r):''}</div></div></div>`).join('')+`</div>`;
+ return `<div class="team ${t.e}" data-n="${t.n}" tabindex="0" role="button" aria-label="${esc(tl(t))} 대진 보기"><div class="th"><span class="no">No.${t.n}</span><span class="tag ${t.e}">${EF[t.e]}</span><span class="tag lv">${t.l} ${t.g}</span>${t.pl?`<span class="tag pool">${t.pl}조</span>`:''}<span class="go">대진 ›</span></div>`+
+ t.p.map((x,i)=>`<div class="p ${q&&x.m.includes(q)?'hit':''}" data-i="${i}"><div><div class="nm">${esc(x.m)}</div><div class="sc">${esc(x.s)}</div></div><span class="role r-${roleCls(x.r)}">${esc(roleTxt(x.r))}</span></div>`).join('')+'</div>';
 }
-const cmpT=(a,b)=>LVS.indexOf(a.l)-LVS.indexOf(b.l)||'MFX'.indexOf(a.e)-'MFX'.indexOf(b.e)||a.g-b.g||a.n-b.n;
+function mini(t,hit){return `<button class="mini ${hit?'hit':''}" data-open="${t.n}"><span class="tag ${t.e}" style="font-size:11px">${t.n}</span><span><b>${esc(t.p[0].m)}</b> · <b>${esc(t.p[1].m)}</b><br><small>${esc(t.p.map(x=>short(x.s)).filter((v,i,a)=>a.indexOf(v)===i).join(' / '))} · ${esc(t.p.map(x=>roleTxt(x.r)).join('+'))}</small></span></button>`}
+function divCard(d,hits,open){
+ const q=state.q.trim();
+ const hs=new Set(hits.map(t=>t.n));
+ let h=`<details class="div" ${open?'open':''}><summary><span class="tag ${d.e}">${EF[d.e]}</span><span>${d.l} ${d.g}</span><span class="tag lv">${d.teams.length}팀</span><span class="sub">총 ${d.total}경기${d.league?' · 풀리그':' · '+d.np+'개 조+토너먼트'}</span></summary><div class="divbody"><div class="fmt">${esc(d.ruleTxt)}<br><small>${esc(d.award)}</small></div>`;
+ if(d.league){h+=`<h4>참가 팀</h4><div class="pools"><div class="pool">${d.teams.map(t=>mini(t,hs.has(t.n)&&(q||hits.length<d.teams.length))).join('')}</div></div>`;
+  h+=`<h4>리그 대진 조합</h4><ul class="rr">`+rounds(d.teams).map((r,i)=>`<li><span class="rd">${i+1}R</span>`+r.map(m=>`${lk(m[0])}<span class="vs">vs</span>${lk(m[1])}`).join(' &nbsp;|&nbsp; ')+'</li>').join('')+'</ul>';}
+ else{h+='<h4>조 편성</h4><div class="pools">'+d.pools.map((p,i)=>`<div class="pool"><h5><span class="tag pool">${i+1}조</span>${p.length}팀 · ${mc(p.length)}경기</h5>${p.map(t=>mini(t,hs.has(t.n)&&(q||hits.length<d.teams.length))).join('')}</div>`).join('')+'</div>';
+  h+='<h4>조별 리그 대진 조합</h4><div class="pools">'+d.pools.map((p,i)=>`<div class="pool"><h5>${i+1}조</h5><ul class="rr">`+rounds(p).map((r,ri)=>`<li><span class="rd">${ri+1}R</span>`+r.map(m=>`${lk(m[0])}<span class="vs">vs</span>${lk(m[1])}`).join('<br><span class="rd"></span>')+'</li>').join('')+'</ul></div>').join('')+'</div>';
+  h+='<h4>결선 토너먼트</h4>'+bracket(d,0);}
+ return h+'</div></details>';
+}
+const cmpD=(a,b)=>DIVS.indexOf(a)-DIVS.indexOf(b);
 function render(){
  document.querySelectorAll('.seg').forEach(el=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(state[el.dataset.k]==b.dataset.v))));
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===state.view)));
- const list=TEAMS.filter(match);
+ const list=T.filter(match);
  $('#count').textContent=`검색 결과 ${list.length}팀`+(list.length?` · 참가자 ${list.length*2}명`:'');
  let h='';
  if(!list.length)h='<div class="empty">조건에 맞는 팀이 없습니다.</div>';
  else if(state.view==='school'){
-  const by={};list.forEach(t=>t.sch.forEach(s=>(by[s]=by[s]||[]).push(t)));
+  const by={};list.forEach(t=>t.p.map(x=>x.s).filter((v,i,a)=>a.indexOf(v)===i).forEach(s=>(by[s]=by[s]||[]).push(t)));
   const keys=schools.filter(s=>by[s]);
-  h=keys.map(s=>{const ts=by[s].sort(cmpT);const ppl=ts.flatMap(t=>t.p).filter(x=>x.s===s);
+  h=keys.map(s=>{const ts=by[s].sort((a,b)=>a.n-b.n);const ppl=ts.flatMap(t=>t.p).filter(x=>x.s===s);
    const cnt={};ppl.forEach(x=>{const k=roleKey(x.r);cnt[k]=(cnt[k]||0)+1});
    const sub=Object.entries(cnt).map(([k,v])=>`${k} ${v}`).join(' · ');
    return `<details class="school" ${(state.school||state.q||keys.length<=3)?'open':''}><summary>${esc(s)} <span class="tag lv">${ts.length}팀</span><span class="sub">${sub}</span></summary><div class="grid">${ts.map(card).join('')}</div></details>`}).join('');
  }else if(state.view==='div'){
-  const by={};list.sort(cmpT).forEach(t=>{const k=`${t.l}|${t.e}|${t.g}`;(by[k]=by[k]||[]).push(t)});
-  h=Object.entries(by).map(([k,ts])=>{const[l,e,g]=k.split('|');return `<h3 class="grp"><span class="tag ${e}">${l} ${EF[e]}</span> ${g} <i>${ts.length}팀</i></h3><div class="grid">${ts.map(card).join('')}</div>`}).join('');
+  const ds=[...new Set(list.map(t=>t.d))].sort(cmpD);
+  h=`<p class="hint">부문을 열면 조 편성, 조별 리그 대진, 결선 토너먼트가 나옵니다. 팀을 누르면 상세 대진이 열립니다.</p>`+ds.map(d=>divCard(d,list.filter(t=>t.d===d),ds.length===1||!!state.q)).join('');
  }else h=`<div class="grid">${list.sort((a,b)=>a.n-b.n).map(card).join('')}</div>`;
  $('#out').innerHTML=h;
 }
 function init(){
- $('#total').textContent=TEAMS.length;
- const c=(f)=>TEAMS.filter(f).length;
- const stu=TEAMS.flatMap(t=>t.p).filter(x=>x.r==='학생').length;
- const par=TEAMS.flatMap(t=>t.p).filter(x=>roleCls(x.r)==='par').length;
- $('#stats').innerHTML=[[TEAMS.length,'전체 팀'],[stu,'학생'],[par,'학부모'],[13,'경기 부문']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
+ const ppl=T.flatMap(t=>t.p);
+ const stu=ppl.filter(x=>x.r==='학생').length,par=ppl.filter(x=>roleCls(x.r)==='par').length;
+ $('#chips').innerHTML=[[T.length,'팀'],[ppl.length,'참가자'],[stu,'학생'],[par,'학부모'],[DIVS.length,'개 부문']].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('');
  segs();
  $('#q').oninput=e=>{state.q=e.target.value;render()};
  $('#reset').onclick=()=>{Object.assign(state,{q:'',school:'',lv:'',e:'',g:'',role:''});$('#q').value='';$('#school').value='';render()};
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;render()});
  render();
+ const m=location.hash.match(/^#t(\d+)$/);if(m)openTeam(+m[1]);
 }
 init();
 </script>
