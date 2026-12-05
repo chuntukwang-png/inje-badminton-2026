@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학문화 확산 연수 신청</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 공공기관 안내문처럼 단정하고 친절하게
+   IDEA: 실험 노트(모눈종이) 위에 적는 신청서
+   PICTURE: 신청서 자체 — 과정 카드, 동의서, 서명 패드
+   COLOUR and TYPE: 코발트 잉크 + 흰 종이 + 코랄 강조, Pretendard
+   LAYOUT: 한 줄 흐름, 휴대폰 우선, 단계 번호로 진행 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1020);--paper:light-dark(#fff,#131a2e);--ink:light-dark(#111a33,#e8ecf7);--mute:light-dark(#5a6480,#9aa4c0);--line:light-dark(#dde3f0,#263152);--blue:light-dark(#1f4fd8,#7c9bff);--blue-soft:light-dark(#eaf0ff,#1a2447);--coral:light-dark(#e2492f,#ff8a73);--ok:light-dark(#0f7a55,#5ad1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+h1,h2{margin:0;line-height:1.2;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px}
+:root[data-theme=dark] .hero{background-color:#1a2f7a}
+.hero .wrap{padding-top:32px;padding-bottom:28px}
+.org{font-size:14px;opacity:.85;margin-bottom:8px}
+.hero h1{font-size:clamp(26px,6vw,36px);font-weight:800}
+.meta{display:grid;gap:4px;margin-top:16px;font-size:15px}
+.meta div{display:grid;grid-template-columns:3.5em 1fr}.meta b{font-weight:600;opacity:.8}
+.deadline{display:inline-block;margin-top:16px;background:#fff;color:#1f4fd8;font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px}
+.demo{background:#fff4d6;color:#6b4a00;font-size:13px;text-align:center;padding:6px 12px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="org">강원특별자치도인제교육지원청</div>
+    <h1>2026 과학문화 확산을 위한<br>교원 및 학부모 연수 신청</h1>
+    <div class="meta">
+      <div><b>장소</b>인제교육지원청 3층 대회의실</div>
+      <div><b>대상</b>관내 초·중 학부모, 관내 교원(교원 우선신청 순 20명)</div>
+    </div>
+    <span class="deadline">신청 기한 2026. 12. 17.(목) 17:00까지</span>
+  </div>
+</header>
+
+<style>
+.step{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin-top:16px}
+.step h2{font-size:19px;font-weight:700;display:flex;gap:10px;align-items:center}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;display:grid;place-items:center}
+:root[data-theme=dark] .num{color:#0b1020}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.courses{display:grid;gap:10px;margin-top:16px}
+.course{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px 52px;cursor:pointer;transition:border-color .15s,background .15s}
+.course input{position:absolute;left:18px;top:19px;width:20px;height:20px;accent-color:var(--blue);margin:0}
+.course:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.course:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.course strong{display:block;font-size:17px}
+.when{font-weight:600;color:var(--blue);white-space:nowrap}
+.course small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.seat{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--coral)}
+</style>
+<main class="wrap">
+<form id="f" novalidate autocomplete="on">
+
+<section class="step">
+  <h2><span class="num">1</span>신청 과정 선택</h2>
+  <p class="hint">한 과정만 선택할 수 있습니다.</p>
+  <div class="courses">
+    <label class="course"><input type="radio" name="course" value="학부모 과정" required>
+      <strong>학부모 과정</strong>
+      <span class="when">2026. 12. 22.(화) 15:00~17:00</span>
+      <small>과학적 관심이 높은 자녀 및 영재학생의 진로진학 지도</small>
+    </label>
+    <label class="course"><input type="radio" name="course" value="교원 과정">
+      <strong>교원 과정</strong>
+      <span class="when">2026. 12. 28.(월) 15:00~17:00</span>
+      <small>학생 과학탐구대회 이해 및 탐구활동 지도 · 17:00 이후 봉면아틀리에에서 저녁 간담회</small>
+      <span class="seat">우선신청 순 20명 선정</span>
+    </label>
+  </div>
+  <p class="err" id="e-course" hidden>신청할 과정을 선택해 주세요.</p>
+</section>
+
+<style>
+.consent{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+.consent dl{margin:0;display:grid;grid-template-columns:7.5em 1fr}
+.consent dt,.consent dd{margin:0;padding:10px 12px;border-bottom:1px solid var(--line)}
+.consent dt{background:var(--blue-soft);font-weight:600}
+.consent dl>:nth-last-child(-n+2){border-bottom:0}
+.key{font-weight:700;font-size:1.2em}
+.refuse{font-size:14px;color:var(--mute);margin:10px 0 0}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+.pill input{width:20px;height:20px;accent-color:var(--blue);margin:0}
+.pill:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.pill.no:has(input:checked){border-color:var(--coral);background:transparent}
+.pill:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.stop{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--coral);color:var(--coral);font-size:15px}
+.err{color:var(--coral);font-size:14px;font-weight:600;margin:10px 0 0}
+@media(max-width:420px){.consent dl{grid-template-columns:1fr}.consent dt{border-bottom:0;padding-bottom:4px}.consent dd{padding-top:4px}}
+</style>
+<section class="step">
+  <h2><span class="num">2</span>개인정보 수집·이용 동의</h2>
+  <div class="consent">
+    <dl>
+      <dt>수집·이용 기관</dt><dd>강원특별자치도인제교육지원청</dd>
+      <dt>수집 항목</dt><dd>신청 과정, 학교급, 학교명(자녀 재학 학교 또는 교원 소속 학교), 신청자 성명, 휴대전화 번호<span id="sigItem">, 서명</span></dd>
+      <dt>이용 목적</dt><dd>연수 신청 접수, 참가자 확인, 일정 변경 등 연수 안내 및 결과 정리</dd>
+      <dt>보유·이용 기간</dt><dd class="key">연수 운영 및 결과 정리 완료 시까지</dd>
+    </dl>
+  </div>
+  <p class="refuse">동의를 거부할 수 있습니다. 동의하지 않으면 신청 정보를 입력하지 않고 종료하며, 참가 신청은 접수되지 않습니다.</p>
+  <div class="choice">
+    <label class="pill"><input type="radio" name="agree" value="동의함">동의함</label>
+    <label class="pill no"><input type="radio" name="agree" value="동의하지 않음">동의하지 않음</label>
+  </div>
+  <p class="stop" id="stop" hidden>동의하지 않으셨습니다. 신청은 접수되지 않으며 입력할 내용이 없습니다. 창을 닫으셔도 됩니다.</p>
+  <p class="err" id="e-agree" hidden>동의 여부를 선택해 주세요.</p>
+</section>
+
+<style>
+.fields{display:grid;gap:18px;margin-top:16px}
+.fld label.t{display:block;font-weight:600;margin-bottom:6px}
+.req{color:var(--coral)}
+.fld input[type=text],.fld input[type=tel]{width:100%;height:50px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:0 14px}
+.fld input:focus{outline:3px solid var(--blue-soft);border-color:var(--blue)}
+.fld input[aria-invalid=true]{border-color:var(--coral)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500}
+.seg input{accent-color:var(--blue);width:18px;height:18px;margin:0}
+.seg label:has(input:checked){border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700}
+.seg label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+#etcBox{margin-top:8px}
+.locked{opacity:.45;pointer-events:none}
+</style>
+<section class="step locked" id="s3" aria-disabled="true">
+  <h2><span class="num">3</span>신청 정보 입력</h2>
+  <p class="hint" id="s3hint">1단계 과정 선택과 2단계 동의 후 입력할 수 있습니다.</p>
+  <div class="fields">
+    <div class="fld">
+      <label class="t" id="l-level"><span id="levelLabel">학교급</span> <span class="req">*</span></label>
+      <div class="seg" id="levels" role="radiogroup" aria-labelledby="l-level"></div>
+      <div id="etcBox" hidden><input type="text" id="levelEtc" placeholder="학교급을 직접 입력해 주세요" aria-label="학교급 직접 입력"></div>
+      <p class="err" id="e-level" hidden>학교급을 선택해 주세요.</p>
+    </div>
+    <div class="fld">
+      <label class="t" for="school"><span id="schoolLabel">학교명</span> <span class="req">*</span></label>
+      <input type="text" id="school" name="school" placeholder="예: 인제초등학교" autocomplete="organization">
+      <p class="err" id="e-school" hidden>학교명을 입력해 주세요.</p>
+    </div>
+    <div class="fld">
+      <label class="t" for="name"><span id="nameLabel">신청자 성명</span> <span class="req">*</span></label>
+      <input type="text" id="name" name="name" autocomplete="name">
+      <p class="err" id="e-name" hidden>성명을 입력해 주세요.</p>
+    </div>
+    <div class="fld">
+      <label class="t" for="phone">휴대전화 번호 <span class="req">*</span></label>
+      <input type="tel" id="phone" name="phone" inputmode="numeric" placeholder="010-1234-5678" autocomplete="tel" maxlength="13">
+      <p class="err" id="e-phone" hidden>010-0000-0000 형식으로 입력해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.padbox{position:relative;margin-top:14px;border:2px dashed var(--line);border-radius:14px;background:light-dark(#fff,#0f1528);height:180px;touch-action:none}
+.padbox.on{border-style:solid;border-color:var(--blue)}
+#pad{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;cursor:crosshair}
+.ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;font-size:15px}
+.base{position:absolute;left:18px;right:18px;bottom:36px;border-bottom:1px solid var(--line);pointer-events:none}
+.padbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--mute)}
+.ghost{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.ghost:focus-visible{outline:3px solid var(--blue)}
+.confirm{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600;cursor:pointer}.confirm input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.statement{margin:14px 0 0;font-size:15px;padding:12px 14px;background:var(--blue-soft);border-radius:10px}
+</style>
+<section class="step locked" id="s4" aria-disabled="true">
+  <h2><span class="num">4</span><span id="s4title">서명</span></h2>
+  <p class="statement" id="statement">위 개인정보 수집·이용 내용을 확인하였으며, 이에 동의하고 연수를 신청합니다.</p>
+  <label class="confirm" id="confirmBox" hidden><input type="checkbox" id="confirm"> 본인은 위 내용을 확인하였으며, 성명 기재로 서명을 갈음합니다.</label>
+  <div class="padbox" id="padbox">
+    <div class="base"></div>
+    <div class="ph" id="ph">이 칸에 손가락이나 마우스로 서명해 주세요</div>
+    <canvas id="pad" aria-label="서명 입력 칸"></canvas>
+  </div>
+  <div class="padbar"><span id="signer">서명자: -</span><button type="button" class="ghost" id="clear">다시 쓰기</button></div>
+  <p class="err" id="e-sign" hidden>서명(확인)을 해 주세요.</p>
+</section>
+
+<style>
+.submit{width:100%;min-height:56px;margin-top:20px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+:root[data-theme=dark] .submit{color:#0b1020}
+.submit:disabled{opacity:.5;cursor:default}
+.submit:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+.done{text-align:center;padding:36px 20px}
+.done .mark{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.done h2{font-size:24px}
+.done table{margin:18px auto 0;border-collapse:collapse;font-size:15px;text-align:left}
+.done th{color:var(--mute);font-weight:500;padding:4px 14px 4px 0;white-space:nowrap}
+.done td{padding:4px 0;font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px}
+.badge.ok{background:light-dark(#e3f6ee,#123a2c);color:var(--ok)}
+.badge.wait{background:light-dark(#fde8e4,#3a1a14);color:var(--coral)}
+</style>
+<button type="submit" class="submit" id="go" disabled>신청서 제출</button>
+<p class="err" id="e-server" hidden style="text-align:center"></p>
+<p class="foot">문의: 인제교육지원청 · 제출한 내용은 담당자만 확인합니다.</p>
+</form>
+
+<section class="step done" id="done" hidden aria-live="polite">
+  <div class="mark"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>신청이 접수되었습니다</h2>
+  <p class="hint">아래 내용을 캡처해 두시면 편합니다.</p>
+  <table id="receipt"></table>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ── 설정: 구글 설문지 연결 정보 ── */
+const CONFIG={
+  FORM:'https://docs.google.com/forms/d/e/1FAIpQLSdV0g2ocI9pos-lCM2pqwj5PxrrCH6cRf7Y6VPzI3o8qAGZoA/formResponse',
+  CONSENT:'entry.2014450857',
+  CONSENT_VALUE:{'학부모 과정':'동의함 · 학부모 과정 (10:00~12:00)','교원 과정':'동의함 · 교원 과정 (15:00~17:00)'}, // 설문지 선택지 문구와 똑같아야 함
+  PAGE:{'학부모 과정':'0,1','교원 과정':'0,2'},
+  FIELDS:{
+    '학부모 과정':{level:'entry.1428871635',school:'entry.1403209687',name:'entry.170816049',phone:'entry.1025640827'},
+    '교원 과정':{level:'entry.650967648',school:'entry.215023699',name:'entry.148573825',phone:'entry.78429231'}
+  },
+  SIGN_ENTRY:'', // 설문지에 '서명' 문항을 추가하면 그 entry 번호를 넣음 → 손서명 저장
+  DEADLINE:new Date('2026-12-17T17:00:00+09:00')
+};
+const SIGN=!!CONFIG.SIGN_ENTRY;
+if(!SIGN){$('padbox').hidden=true;document.querySelector('.padbar').hidden=true;$('statement').hidden=true;$('confirmBox').hidden=false;$('sigItem').hidden=true;$('s4title').textContent='확인';}
+if(new Date()>CONFIG.DEADLINE){document.querySelector('.deadline').textContent='신청이 마감되었습니다';}
+const f=$('f');
+const LEVELS={'학부모 과정':['유치원','초등학교','중학교','기타'],'교원 과정':['초등학교','중학교','고등학교']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=n=>(f.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
+
+/* 단계 잠금 */
+function sync(){
+  const c=val('course'),a=val('agree'),open=!!c&&a==='동의함';
+  $('stop').hidden=a!=='동의하지 않음';
+  if(c){const p=c==='학부모 과정';
+    $('levelLabel').textContent=p?'자녀의 학교급':'학교급';
+    $('schoolLabel').textContent=p?'자녀 재학 학교명':'소속 학교명';
+    $('nameLabel').textContent=p?'학부모(신청자) 성명':'교원(신청자) 성명';
+    renderLevels(c);
+  }
+  for(const id of ['s3','s4']){$(id).classList.toggle('locked',!open);$(id).setAttribute('aria-disabled',String(!open));for(const el of $(id).querySelectorAll('input,button'))el.disabled=!open;}
+  $('s3hint').hidden=open;
+  $('go').disabled=!open;
+  if(open)setTimeout(sizePad,0);
+}
+let levelFor='';
+function renderLevels(c){if(levelFor===c)return;levelFor=c;
+  $('levels').innerHTML=LEVELS[c].map(l=>'<label><input type="radio" name="level" value="'+esc(l)+'">'+esc(l)+'</label>').join('');
+  $('etcBox').hidden=true;}
+f.addEventListener('change',e=>{
+  if(e.target.name==='course'||e.target.name==='agree')sync();
+  if(e.target.name==='level')$('etcBox').hidden=e.target.value!=='기타';
+  if(e.target.name)$('e-'+e.target.name)&&($('e-'+e.target.name).hidden=true);
+});
+
+/* 전화번호 자동 하이픈 */
+$('phone').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);});
+$('name').addEventListener('input',()=>{$('signer').textContent='서명자: '+($('name').value.trim()||'-');});
+
+/* 서명 패드 */
+const pad=$('pad'),ctx=pad.getContext('2d');let strokes=0,drawing=false,last=null;
+function sizePad(){const r=pad.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;
+  if(pad.width===Math.round(r.width*d))return;pad.width=Math.round(r.width*d);pad.height=Math.round(r.height*d);
+  ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.6;ctx.strokeStyle='#111a33';strokes=0;$('ph').hidden=false;$('padbox').classList.remove('on');}
+const pt=e=>{const r=pad.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+pad.addEventListener('pointerdown',e=>{if($('s4').classList.contains('locked'))return;drawing=true;last=pt(e);pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#111a33';ctx.fill();strokes++;$('ph').hidden=true;$('padbox').classList.add('on');$('e-sign').hidden=true;});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+for(const t of ['pointerup','pointercancel','pointerleave'])pad.addEventListener(t,()=>{drawing=false;});
+$('clear').addEventListener('click',()=>{pad.width=0;sizePad();});
+const ro=new ResizeObserver(()=>{if(!strokes)sizePad();});ro.observe(pad);
+function sigData(){/* 흰 배경, 최대 폭 800px PNG */
+  const s=Math.min(1,800/pad.width),c=document.createElement('canvas');c.width=Math.round(pad.width*s);c.height=Math.round(pad.height*s);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(pad,0,0,c.width,c.height);return c.toDataURL('image/png');}
+
+/* 검증 */
+function check(){
+  let bad=null;const err=(id,on,el)=>{$(id).hidden=!on;if(el)el.setAttribute('aria-invalid',on);if(on&&!bad)bad=el||$(id);};
+  const c=val('course');
+  err('e-course',!c);err('e-agree',val('agree')!=='동의함');
+  const lv=val('level'),etc=$('levelEtc').value.trim();err('e-level',!lv||(lv==='기타'&&!etc));
+  err('e-school',!$('school').value.trim(),$('school'));
+  err('e-name',!$('name').value.trim(),$('name'));
+  err('e-phone',!/^01[016789]-\d{3,4}-\d{4}$/.test($('phone').value),$('phone'));
+  err('e-sign',SIGN?!strokes:!$('confirm').checked);
+  if(bad)bad.scrollIntoView({behavior:'smooth',block:'center'});
+  return !bad;
+}
+
+/* 제출: 구글 설문지로 전송 → 연결된 시트에 자동 기록 */
+f.addEventListener('submit',e=>{e.preventDefault();$('e-server').hidden=true;
+  if(new Date()>CONFIG.DEADLINE){$('e-server').textContent='신청 기한(12. 17.(목) 17:00)이 지났습니다.';$('e-server').hidden=false;return;}
+  if(!check())return;
+  const c=val('course'),F=CONFIG.FIELDS[c],lv=val('level'),p=new URLSearchParams();
+  p.append(CONFIG.CONSENT,CONFIG.CONSENT_VALUE[c]);
+  if(lv==='기타'){p.append(F.level,'__other_option__');p.append(F.level+'.other_option_response',$('levelEtc').value.trim());}else p.append(F.level,lv);
+  p.append(F.school,$('school').value.trim());p.append(F.name,$('name').value.trim());p.append(F.phone,$('phone').value);
+  if(SIGN)p.append(CONFIG.SIGN_ENTRY,sigData());
+  p.append('pageHistory',CONFIG.PAGE[c]);
+  const btn=$('go');btn.disabled=true;btn.textContent='제출하는 중…';
+  fetch(CONFIG.FORM,{method:'POST',mode:'no-cors',body:p}).then(()=>{
+    f.hidden=true;$('done').hidden=false;
+    const t=new Date(),pad=n=>String(n).padStart(2,'0');
+    const rows=[['과정',c],['성명',$('name').value.trim()],['학교',$('school').value.trim()],['제출 시각',t.getFullYear()+'. '+(t.getMonth()+1)+'. '+t.getDate()+'. '+pad(t.getHours())+':'+pad(t.getMinutes())]];
+    $('receipt').innerHTML=rows.map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join('');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(()=>{btn.disabled=false;btn.textContent='신청서 제출';$('e-server').textContent='인터넷 연결을 확인한 뒤 다시 제출해 주세요.';$('e-server').hidden=false;});
+});
+sync();
+}
+</script>
+</body>
+</html>
