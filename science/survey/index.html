@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학문화 확산 연수 만족도 조사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1020);--paper:light-dark(#fff,#131a2e);--ink:light-dark(#111a33,#e8ecf7);--mute:light-dark(#5a6480,#9aa4c0);--line:light-dark(#dde3f0,#263152);--blue:light-dark(#1f4fd8,#7c9bff);--soft:light-dark(#eaf0ff,#1a2447);--coral:light-dark(#d2412a,#ff8a73);--ok:light-dark(#0f7a55,#5ad1a0)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{background:#1f4fd8;color:#fff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px}
+.hero .wrap{padding-top:30px;padding-bottom:26px}
+.org{font-size:14px;opacity:.85;margin-bottom:8px}
+.hero h1{font-size:clamp(25px,6vw,34px);font-weight:800}
+.hero p{margin:12px 0 0;font-size:15px;opacity:.92}
+.pill{display:inline-block;margin-top:14px;background:#fff;color:#1f4fd8;font-weight:700;padding:5px 12px;border-radius:999px;font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:14px}
+.card h2{font-size:18px;font-weight:700}
+.req{color:var(--coral)}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+.courses{display:grid;gap:10px;margin-top:14px}
+.course{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:15px 16px 13px 52px;cursor:pointer}
+.course input{position:absolute;left:18px;top:18px;width:20px;height:20px;accent-color:var(--blue);margin:0}
+.course:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.course strong{display:block;font-size:17px}
+.course small{display:block;color:var(--mute);font-size:14px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--blue);margin:0}
+.opt:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.opt:has(input:focus-visible),.course:has(input:focus-visible),.sc label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.other{width:100%;margin-top:8px;height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
+textarea{width:100%;min-height:110px;margin-top:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+textarea:focus,.other:focus{outline:3px solid var(--soft);border-color:var(--blue)}
+.row{padding:14px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row p{margin:0 0 10px;font-weight:600}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sc label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:12.5px;text-align:center;line-height:1.25}
+.sc input{position:absolute;opacity:0;pointer-events:none}
+.sc b{font-size:17px}
+.sc label:has(input:checked){border-color:var(--blue);background:var(--blue);color:#fff}
+:root[data-theme=dark] .sc label:has(input:checked){color:#0b1020}
+.err{color:var(--coral);font-size:14px;font-weight:600;margin:10px 0 0}
+.bad{border-color:var(--coral)!important}
+.submit{width:100%;min-height:56px;margin-top:20px;border:0;border-radius:14px;background:#1f4fd8;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.submit:disabled{opacity:.5}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+.done{text-align:center;padding:40px 20px}
+.mark{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="org">강원특별자치도인제교육지원청</div>
+  <h1>2026 과학문화 확산 연수<br>만족도 조사</h1>
+  <p>연수에 참여해 주셔서 감사합니다. 응답은 익명으로 처리되며 이름·연락처는 묻지 않습니다.</p>
+  <span class="pill">약 3분 소요</span>
+</div></header>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <section class="card">
+    <h2>참여하신 연수 과정 <span class="req">*</span></h2>
+    <div class="courses">
+      <label class="course"><input type="radio" name="course" value="parent"><strong>학부모 연수</strong><small>2026. 12. 22.(화) 15:00~17:00 · 과학적 관심이 높은 자녀 및 영재학생의 진로진학 지도</small></label>
+      <label class="course"><input type="radio" name="course" value="teacher"><strong>교원 연수</strong><small>2026. 12. 28.(월) 15:00~17:00 · 학생 과학탐구대회 이해 및 탐구활동 지도</small></label>
+    </div>
+    <p class="err" id="e-course" hidden>참여하신 과정을 선택해 주세요.</p>
+  </section>
+  <div id="qs"></div>
+  <button class="submit" id="go" type="submit" hidden>응답 제출</button>
+  <p class="err" id="e-net" hidden style="text-align:center"></p>
+  <p class="foot">강원특별자치도인제교육지원청</p>
+</form>
+
+<section class="card done" id="done" hidden aria-live="polite">
+  <div class="mark"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>응답해 주셔서 감사합니다</h2>
+  <p class="hint">보내주신 의견은 다음 연수 운영에 반영하겠습니다.</p>
+</section>
+</main>
+
+<script>
+{
+/* ── 구글 설문지 연결 정보 (설문지 문구를 바꾸면 여기도 같이 고쳐야 함) ── */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScue2RBhkmElqYie_uiND-YUYP37XCvaj01CTikBQAVM-_izw/formResponse';
+const COURSE={id:1762923479,parent:'학부모 연수 (12. 22.)',teacher:'교원 연수 (12. 28.)'};
+const SCALE=['매우 그렇다','그렇다','보통이다','그렇지 않다','전혀 그렇지 않다'];
+const Q={
+ parent:{page:'0,1',title:'학부모 연수 만족도',items:[
+  {t:'radio',id:1734928715,q:'자녀의 학교급',req:1,opts:['초등학교','중학교'],other:1},
+  {t:'grid',q:'다음 항목에 대해 어느 정도 동의하십니까?',rows:[
+   [632031909,'연수 내용이 자녀의 진로·진학 지도에 도움이 되었다.'],[173520298,'강의 내용이 이해하기 쉬웠다.'],
+   [1094167450,'연수 일시(평일 15:00~17:00)와 장소가 적절했다.'],[1378754665,'연수 운영(안내·신청·진행)에 전반적으로 만족한다.'],
+   [1669830836,'다음에 비슷한 연수가 있으면 다시 참여하고 싶다.']]},
+  {t:'text',id:1596601234,q:'가장 도움이 된 내용은 무엇이었나요?'},
+  {t:'check',id:1836914668,q:'앞으로 듣고 싶은 학부모 연수 주제를 모두 골라 주세요.',opts:['영재교육원·영재학급 선발과 운영','과학고·영재학교 진학 정보','가정에서 할 수 있는 과학 탐구활동','과학 진로 체험 프로그램 안내','AI·디지털 교육'],other:1},
+  {t:'text',id:491152324,q:'개선할 점이나 건의 사항이 있으면 자유롭게 적어 주세요.'}]},
+ teacher:{page:'0,2',title:'교원 연수 만족도',items:[
+  {t:'radio',id:1305185229,q:'근무 학교급',req:1,opts:['초등학교','중학교','고등학교']},
+  {t:'grid',q:'다음 항목에 대해 어느 정도 동의하십니까?',rows:[
+   [1047099572,'학생 과학탐구대회의 운영과 평가 방식을 이해하는 데 도움이 되었다.'],[128771563,'연수 내용을 학생 탐구활동 지도에 바로 적용할 수 있다.'],
+   [749446867,'강의 내용과 자료의 질이 우수했다.'],[1233196772,'연수 일시(평일 15:00~17:00)와 장소가 적절했다.'],
+   [1103585516,'연수 운영(안내·신청·진행)에 전반적으로 만족한다.']]},
+  {t:'radio',id:1244690149,q:'연수 내용을 어떻게 활용하실 계획인가요?',opts:['과학탐구대회 참가 학생을 지도할 계획이다','정규 수업·동아리에 탐구활동을 적용할 계획이다','추가 연수나 자료가 있으면 적용하겠다','현재로서는 적용이 어렵다'],other:1},
+  {t:'check',id:918193973,q:'탐구활동 지도를 위해 필요한 지원을 모두 골라 주세요.',opts:['탐구 주제 발굴 자료','실험 기자재·재료','우수 지도 사례 공유','심화 연수 확대','학생 탐구 동아리 운영비'],other:1},
+  {t:'text',id:1514822662,q:'개선할 점이나 건의 사항이 있으면 자유롭게 적어 주세요.'}]}
+};
+const $=id=>document.getElementById(id),f=$('f');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OTHER='__other_option__';
+function render(c){
+  const S=Q[c];
+  $('qs').innerHTML='<h3 style="margin:24px 4px 0;font-size:16px;color:var(--mute)">'+esc(S.title)+'</h3>'+S.items.map((it,i)=>{
+    const head='<h2>'+esc(it.q)+(it.req||it.t==='grid'?' <span class="req">*</span>':'')+'</h2>';
+    let body='';
+    if(it.t==='radio'||it.t==='check'){
+      const type=it.t==='radio'?'radio':'checkbox';
+      body='<div class="opts">'+it.opts.map(o=>'<label class="opt"><input type="'+type+'" name="e'+it.id+'" value="'+esc(o)+'">'+esc(o)+'</label>').join('')+
+        (it.other?'<label class="opt"><input type="'+type+'" name="e'+it.id+'" value="'+OTHER+'">기타</label><input class="other" id="o'+it.id+'" placeholder="기타 내용을 적어 주세요" aria-label="기타 내용" hidden>':'')+'</div>';
+    }else if(it.t==='grid'){
+      body=it.rows.map(([id,r])=>'<div class="row" id="r'+id+'"><p>'+esc(r)+'</p><div class="sc" role="radiogroup" aria-label="'+esc(r)+'">'+
+        SCALE.map((s,k)=>'<label><input type="radio" name="e'+id+'" value="'+esc(s)+'"><b>'+(5-k)+'</b>'+esc(s)+'</label>').join('')+'</div></div>').join('');
+    }else body='<textarea name="e'+it.id+'" maxlength="2000" aria-label="'+esc(it.q)+'"></textarea>';
+    return '<section class="card" id="c'+i+'">'+head+body+'<p class="err" hidden>응답해 주세요.</p></section>';
+  }).join('');
+  $('go').hidden=false;
+}
+f.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='course'){render(t.value);$('e-course').hidden=true;return;}
+  if(t.value===OTHER||(t.type==='radio'&&t.name.startsWith('e'))){const o=$('o'+t.name.slice(1));if(o){const on=!!f.querySelector('input[name="'+t.name+'"][value="'+OTHER+'"]:checked');o.hidden=!on;if(on&&t.value===OTHER)o.focus();}}
+  const card=t.closest('.card');if(card){const er=card.querySelector('.err');if(er)er.hidden=true;const row=t.closest('.row');if(row)row.classList.remove('bad');}
+});
+const picked=n=>[...f.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value);
+f.addEventListener('submit',e=>{
+  e.preventDefault();$('e-net').hidden=true;
+  const c=(f.querySelector('input[name=course]:checked')||{}).value;
+  if(!c){$('e-course').hidden=false;$('e-course').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const S=Q[c],p=new URLSearchParams();let first=null;
+  p.append('entry.'+COURSE.id,COURSE[c]);
+  S.items.forEach((it,i)=>{
+    const card=$('c'+i),er=card.querySelector('.err');let miss=false;
+    if(it.t==='grid'){it.rows.forEach(([id])=>{const v=picked('e'+id);$('r'+id).classList.toggle('bad',!v.length);if(!v.length)miss=true;else p.append('entry.'+id,v[0]);});}
+    else if(it.t==='text'){const v=f.querySelector('[name="e'+it.id+'"]').value.trim();if(v)p.append('entry.'+it.id,v);}
+    else{const v=picked('e'+it.id),o=$('o'+it.id),ov=o?o.value.trim():'';
+      if(it.req&&!v.length)miss=true;
+      if(v.includes(OTHER)&&!ov)miss=true;
+      v.forEach(x=>p.append('entry.'+it.id,x));
+      if(v.includes(OTHER))p.append('entry.'+it.id+'.other_option_response',ov);}
+    er.hidden=!miss;if(miss&&!first)first=card;
+  });
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  p.append('pageHistory',S.page);
+  const b=$('go');b.disabled=true;b.textContent='제출하는 중…';
+  fetch(FORM,{method:'POST',mode:'no-cors',body:p}).then(()=>{f.hidden=true;$('done').hidden=false;window.scrollTo({top:0,behavior:'smooth'});})
+  .catch(()=>{b.disabled=false;b.textContent='응답 제출';$('e-net').textContent='인터넷 연결을 확인한 뒤 다시 제출해 주세요.';$('e-net').hidden=false;});
+});
+}
+</script>
+</body>
+</html>
