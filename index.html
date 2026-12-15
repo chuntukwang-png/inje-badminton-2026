@@ -299,7 +299,7 @@ function gv(tab){return new Promise((ok,no)=>{
 })}
 const rowsOf=r=>(r&&r.table&&r.table.rows)||[];
 function parseLg(r){const o={};rowsOf(r).forEach(w=>{const a=cv(w,3),b=cv(w,4);if(typeof a!=='number'||typeof b!=='number')return;
- const k=cv(w,10),ff=cv(w,9);o[pk(a,b)]={a,b,sa:cv(w,7),sb:cv(w,8),w:k==='A승'?a:k==='B승'?b:null,ff:/몰수/.test(ff||'')}});return o}
+ const k=cv(w,10),ff=cv(w,9);o[pk(a,b)]={a,b,sa:cv(w,7),sb:cv(w,8),w:k==='A승'?a:k==='B승'?b:k==='양팀몰수'?-1:null,ff:/몰수/.test(ff||''),bo:k==='양팀몰수'}});return o}
 function parseKo(r){const o={};rowsOf(r).forEach(w=>{const d=cv(w,0),st=cv(w,1);if(typeof d!=='string'||typeof st!=='string')return;
  const a=cv(w,3),b=cv(w,4),k=cv(w,10),ff=cv(w,9);
  o[d+'|'+st]={a:typeof a==='number'?a:null,b:typeof b==='number'?b:null,sa:cv(w,7),sb:cv(w,8),w:k==='A승'?a:k==='B승'?b:null,ff:/몰수/.test(ff||'')}});return o}
@@ -315,6 +315,7 @@ function resH(x,y,mine){
  const r=RES.lg[pk(x.n,y.n)];
  if(!r||r.w==null)return '<span class="res pend">예정</span>';
  const xw=r.w===x.n;
+ if(r.bo)return '<span class="res lose">양팀 불참</span>';
  if(r.ff)return `<span class="res ${xw?'win':'lose'}">${xw?'몰수승':'몰수패'}</span>`;
  const [sx,sy]=r.a===x.n?[r.sa,r.sb]:[r.sb,r.sa];
  return `<span class="res ${mine?(xw?'win':'lose'):''}"><span class="${xw?'w':''}">${sx}</span>:<span class="${xw?'':'w'}">${sy}</span>${mine?(xw?' 승':' 패'):''}</span>`;
@@ -351,7 +352,7 @@ function recH(t){
  const d=t.d,pool=d.league?d.teams:d.pools[t.pl-1];let w=0,l=0;const it=[];
  pool.filter(x=>x!==t).forEach(x=>{const r=RES.lg[pk(t.n,x.n)];if(!r||r.w==null)return;const win=r.w===t.n;win?w++:l++;
   const [s,o]=r.a===t.n?[r.sa,r.sb]:[r.sb,r.sa];
-  it.push(`<span class="rc ${win?'win':'lose'}">${win?'승':'패'} · vs ${esc(short(x.p[0].s))} ${esc(x.p[0].m)}·${esc(x.p[1].m)} ${r.ff?'(몰수)':s+':'+o}</span>`)});
+  it.push(`<span class="rc ${win?'win':'lose'}">${win?'승':'패'} · vs ${esc(short(x.p[0].s))} ${esc(x.p[0].m)}·${esc(x.p[1].m)} ${r.bo?'(양팀 불참)':r.ff?'(몰수)':s+':'+o}</span>`)});
  koList(d).forEach(x=>{const r=RES.ko[d.name+'|'+x.st];if(!r||!r.w||(r.a!==t.n&&r.b!==t.n))return;const opp=byN[r.a===t.n?r.b:r.a];if(!opp)return;
   const win=r.w===t.n;win?w++:l++;const [s,o]=r.a===t.n?[r.sa,r.sb]:[r.sb,r.sa];
   it.push(`<span class="rc ${win?'win':'lose'}">${x.st} ${win?'승':'패'} · vs ${esc(short(opp.p[0].s))} ${esc(opp.p[0].m)}·${esc(opp.p[1].m)} ${r.ff?'(몰수)':s+':'+o}</span>`)});
