@@ -316,7 +316,8 @@ function resH(x,y,mine){
  if(!r||r.w==null)return '<span class="res pend">예정</span>';
  const xw=r.w===x.n;
  if(r.bo)return '<span class="res lose">양팀 불참</span>';
- if(r.ff)return `<span class="res ${xw?'win':'lose'}">${xw?'몰수승':'몰수패'}</span>`;
+ if(r.ff){if(mine)return `<span class="res ${xw?'win':'lose'}">${xw?'몰수승 (상대 불참)':'몰수패 (불참)'}</span>`;
+  const lo=xw?y:x;return `<span class="res lose">몰수패 · ${esc(lo.p[0].m)}·${esc(lo.p[1].m)}</span>`}
  const [sx,sy]=r.a===x.n?[r.sa,r.sb]:[r.sb,r.sa];
  return `<span class="res ${mine?(xw?'win':'lose'):''}"><span class="${xw?'w':''}">${sx}</span>:<span class="${xw?'':'w'}">${sy}</span>${mine?(xw?' 승':' 패'):''}</span>`;
 }
