@@ -328,7 +328,7 @@ function standH(pool){
 }
 function koH(d,t){
  const L=koList(d);if(!L.length||!RES.ok)return '';
- let champ='',thirds=[];
+ let champ='',second=null,thirds=[];
  const rows=L.map(x=>{
   const r=RES.ko[d.name+'|'+x.st];
   const A=r&&r.a&&byN[r.a]?r.a:null,B=r&&r.b&&byN[r.b]?r.b:null;
@@ -337,13 +337,14 @@ function koH(d,t){
   if(r&&r.w&&A&&B){
    if(r.ff)res='<span class="res">몰수 처리</span>';
    else res=`<span class="res"><span class="${r.w===A?'w':''}">${r.sa}</span>:<span class="${r.w===B?'w':''}">${r.sb}</span></span>`;
-   if(x.st==='결승')champ=r.w; else thirds.push(r.w===A?B:A);
+   if(x.st==='결승'){champ=r.w;second=(r.w===A?B:A)} else thirds.push(r.w===A?B:A);
   }else if(A&&B&&RES.n)res='<span class="res pend">예정</span>';
   const me=t&&(A===t.n||B===t.n);
   return `<li class="ko ${me?'me':''}"><span class="rd">${x.st}</span>${side(A,0)}<span class="vs">vs</span>${side(B,1)}${res}</li>`;
  });
  let h='<ul class="rr">'+rows.join('')+'</ul>';
  if(champ&&byN[champ])h+=`<div class="champ">🏆 우승: ${lk(byN[champ])}</div>`;
+ if(second&&byN[second])h+=`<div class="champ" style="font-weight:600">🥈 준우승: ${lk(byN[second])}</div>`;
  const th=thirds.filter(n=>byN[n]);
  if(th.length&&th.length===L.filter(x=>x.st!=='결승').length)h+=`<div class="champ" style="font-weight:600">🥉 3위(준결승 패): ${th.map(n=>lk(byN[n])).join(', ')}</div>`;
  return h;
