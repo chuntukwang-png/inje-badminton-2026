@@ -32,12 +32,14 @@ nav.top{display:flex;gap:2px;overflow-x:auto}
 nav.top a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);white-space:nowrap;min-height:44px;display:flex;align-items:center}
 nav.top a[aria-current]{background:var(--tl);color:#fff}
 @media(max-width:700px){nav.top{order:3;width:100%;padding-bottom:6px}}
+.hs{display:flex;gap:4px}.hs input{width:170px;min-height:40px;border:1px solid var(--rule);border-radius:10px;padding:6px 10px;font-size:16px;background:var(--bg)}.hs button{min-height:40px;border:0;border-radius:10px;background:var(--tl);color:#fff;padding:0 12px;cursor:pointer}
+@media(max-width:520px){.brand small{display:none}}@media(max-width:700px){.hs{order:2;width:100%}.hs input{flex:1;width:auto}}
 </style>
 <header><div class="wrap">
 <a class="brand" href="#home"><b>체</b>체육장학사 업무 가이드<small style="font-weight:400;color:var(--mut)">강원특별자치도 지역교육지원청</small></a>
 <nav class="top" aria-label="주 메뉴">
 <a href="#home">처음</a><a href="#month">월별</a><a href="#case">상황별</a><a href="#rules">기준표</a><a href="#links">학교 안내</a><a href="#forms">서식·문구</a><a href="#find">찾기</a>
-</nav></div></header>
+</nav><form class="hs" id="hsf" role="search"><input id="hq" type="search" placeholder="업무·서식 검색" aria-label="업무·서식 검색"><button aria-label="검색">검색</button></form></div></header>
 
 <style>
 main{padding:26px 0 60px}
@@ -102,7 +104,7 @@ td.k{font-weight:700;white-space:nowrap}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--tl);background:var(--tl);color:#fff;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.g{background:transparent;color:var(--tl)}
 pre{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;font:14px/1.7 "Noto Sans KR",sans-serif;max-height:340px;overflow:auto;margin:8px 0 0}
-.search{display:flex;gap:8px;margin:16px 0}.search input{flex:1;min-height:48px;border:1px solid var(--rule);border-radius:12px;padding:8px 14px;font-size:16px;background:var(--bg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 8px}.chip{min-height:36px;border:1px solid var(--rule);background:var(--bg);border-radius:99px;padding:4px 12px;cursor:pointer;font-size:14px}.chip:hover{border-color:var(--tl);color:var(--tl)}.search{display:flex;gap:8px;margin:16px 0}.search input{flex:1;min-height:48px;border:1px solid var(--rule);border-radius:12px;padding:8px 14px;font-size:16px;background:var(--bg)}
 .hit{display:block;border-top:1px solid var(--rule);padding:12px 0;text-decoration:none;color:var(--ink)}.hit small{color:var(--mut)}
 mark{background:light-dark(#fff1a8,#5a4b00);color:inherit}
 footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px;padding:22px 0 40px}
@@ -332,6 +334,7 @@ function home(){
  const items=x[2].slice(0,5).map(it=>`<li><a class="ln" href="#${mid(curM)}"><span>${esc(strip(it[0]))}</span>${pill(it[0])}</a></li>`).join('');
  return `<div class="hero"><section class="now"><div class="k">${today.getFullYear()}년 ${curM} · 오늘 ${today.getMonth()+1}. ${today.getDate()}.</div><h1>${curM} 할 일</h1><p>${esc(x[1])}</p><ul>${items}</ul><a class="go" href="#${mid(curM)}">${curM} 업무 열기</a><span class="cnt">남은 일 ${a-b}개 (이달 모두 ${a}개)</span></section>
  <section class="yr"><h2>한 해 흐름</h2><p class="lead">칸을 누르면 그달 할 일이 열립니다. 이번 달은 진하게 표시됩니다.</p><div class="year">${ORDER.map(m=>{const y=mon(m);return `<a href="#${mid(m)}" class="${m===curM?'cur':''}"><b>${m}</b>${esc(y[1])}</a>`}).join('')}</div></section></div>
+ <section class="sec"><form class="search" id="homef" role="search"><input id="hq2" type="search" placeholder="키워드로 업무 찾기: 전지훈련, 허용일수, 평정, 선발전, 최저학력" aria-label="업무 키워드 검색"><button class="btn">찾기</button></form><div class="tags">${['소년체전','최저학력','전지훈련','허용일수','평정','점검','선발전','의무교육','부담금','기숙사'].map(t=>`<button class="chip" data-q="${t}">${t}</button>`).join('')}</div><div id="hhits"></div></section>
  <section class="sec urg"><h2>급할 때</h2><div class="ug">${CASES.filter(c=>c.grp==='급할 때').map(c=>`<a href="#${c.id}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</div></section>
  <section class="sec"><h2>준비 시작 시점</h2><p class="lead">대회·행사는 전년도 시기보다 2~3주 앞서 준비를 시작합니다. 예정 시기는 전년도 기준이며 요강이 오면 바로 맞춥니다.</p>${prepTable()}</section>
  <section class="sec"><h2>상황별 업무</h2><p class="lead">일이 생겼을 때 처음부터 끝까지 순서대로 봅니다.</p>${caseGrid()}</section>
@@ -372,10 +375,10 @@ function forms(){return `<h1 style="font-size:clamp(30px,4.5vw,44px)">서식·�
 function find(q=''){return `<h1 style="font-size:clamp(30px,4.5vw,44px)">찾기</h1><form class="search" id="sf"><input id="q" type="search" placeholder="전지훈련, 허용일수, 평정, 선발전" value="${esc(q)}" aria-label="업무·서식 찾기"><button class="btn">찾기</button></form><div id="hits"></div>`}
 function index(){const r=[];M.forEach(m=>m[2].forEach(it=>r.push({h:'#'+mid(m[0]),t:strip(it[0]),s:m[0]+' · '+it[1].join(' / ')})));CASES.forEach(c=>r.push({h:'#'+c.id,t:c.t,s:'상황별 · '+c.steps.map(s=>s[0]+' '+s[1]).join(' ')}));RULES.forEach(x=>r.push({h:'#rules',t:x[0],s:'기준표 · '+x[1]}));PREP.forEach(x=>r.push({h:'#home',t:x[0]+' 준비',s:'준비 시점 · '+x[1]+' 예정, '+x[2]+' 시작 · '+x[3]}));FORMS.forEach(f=>r.push({h:'#forms',t:f[1],s:'서식 · '+f[2]}));TEXTS.forEach(t=>r.push({h:'#forms',t:t[0],s:'문구 · '+t[1].slice(0,120)}));return r}
 const IDX=index();
-function runFind(q){const w=q.trim().split(/\s+/).filter(Boolean);const h=$('#hits');if(!w.length){h.innerHTML='<p class="src">낱말을 넣으면 월별 업무, 상황별 순서, 기준표, 서식에서 찾습니다.</p>';return}
+function runFind(q,tid='#hits',lim=0){const w=q.trim().split(/\s+/).filter(Boolean);const h=$(tid);if(!h)return;if(!w.length){h.innerHTML='<p class="src">낱말을 넣으면 월별 업무, 상황별 순서, 기준표, 서식에서 찾습니다.</p>';return}
  const hl=s=>{let o=esc(s);w.forEach(x=>{o=o.split(esc(x)).join('<mark>'+esc(x)+'</mark>')});return o};
- const res=IDX.filter(r=>w.every(x=>(r.t+r.s).includes(x)));
- h.innerHTML=res.length?res.map(r=>`<a class="hit" href="${r.h}"><b>${hl(r.t)}</b><br><small>${hl(r.s.slice(0,180))}</small></a>`).join(''):'<p>찾은 결과가 없습니다. 다른 낱말로 찾아보세요.</p>'}
+ let res=IDX.filter(r=>w.every(x=>(r.t+r.s).includes(x)));const more=lim&&res.length>lim;if(more)res=res.slice(0,lim);
+ h.innerHTML=res.length?res.map(r=>`<a class="hit" href="${r.h}"><b>${hl(r.t)}</b><br><small>${hl(r.s.slice(0,180))}</small></a>`).join(''):'<p>찾은 결과가 없습니다. 다른 낱말로 찾아보세요.</p>';if(more)h.insertAdjacentHTML('beforeend',`<p><a href="#find" data-go="${esc(q)}">결과 모두 보기</a></p>`)}
 
 let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
 function route(){
@@ -393,9 +396,11 @@ function route(){
 function calc(){const v=+$('#lv').value,d=Math.max(0,+$('#ud').value||0),hh=Math.max(0,+$('#uh').value||0);const tot=v*6-(d*6+hh);const r=$('#res');
  r.textContent=tot>=0?`남은 허용 ${Math.floor(tot/6)}일 ${tot%6}시간`:`허용일수를 ${Math.floor(-tot/6)}일 ${(-tot)%6}시간 넘었습니다`;r.style.color=tot<0?'var(--warn)':''}
 app.addEventListener('change',e=>{const k=e.target.dataset?.k;if(k){if(e.target.checked)done[k]=1;else delete done[k];store.set('done',done);if(!location.hash||location.hash==='#home'){}else{const p=location.hash;if(/^#m\d+$/.test(p)||p==='#month'){const y=scrollY;route();scrollTo(0,y)}}}});
-app.addEventListener('input',e=>{if(['lv','ud','uh'].includes(e.target.id))calc();if(e.target.id==='q'){store.set('q',e.target.value);runFind(e.target.value)}});
-app.addEventListener('submit',e=>{e.preventDefault();runFind($('#q').value)});
-app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+app.addEventListener('input',e=>{if(e.target.id==='hq2')runFind(e.target.value,'#hhits',8);if(['lv','ud','uh'].includes(e.target.id))calc();if(e.target.id==='q'){store.set('q',e.target.value);runFind(e.target.value)}});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='homef')runFind($('#hq2').value,'#hhits',8);else runFind($('#q').value)});
+$('#hsf').addEventListener('submit',e=>{e.preventDefault();const q=$('#hq').value.trim();store.set('q',q);if(location.hash==='#find'){$('#q').value=q;runFind(q)}else location.hash='find'});
+app.addEventListener('click',async e=>{const g=e.target.closest('[data-go]');if(g){store.set('q',g.dataset.go)}const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q){$('#hq2').value=b.dataset.q;runFind(b.dataset.q,'#hhits',8);return}
  if(b.dataset.c!==undefined){try{await navigator.clipboard.writeText(TEXTS[+b.dataset.c][1]);toast('복사했습니다')}catch(x){toast('복사가 막혔습니다. 글을 직접 선택해 복사하세요')}}
  if(b.dataset.u!==undefined){const t=b.dataset.m?`선생님, 안녕하세요. ○○교육지원청 체육 담당 장학사입니다. ${b.dataset.m} 관련 처리 순서와 양식은 아래 링크에서 확인하실 수 있습니다. 강원특별자치도교육청 지침과 공문을 함께 확인해 주세요.\n${b.dataset.u}`:b.dataset.u;try{await navigator.clipboard.writeText(t);toast(b.dataset.m?'안내 문구를 복사했습니다':'링크를 복사했습니다')}catch(x){toast('복사가 막혔습니다')}return}
  if(b.dataset.f){const f=b.dataset.f,ext=f.split('.').pop();
