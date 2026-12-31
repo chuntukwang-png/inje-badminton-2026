@@ -53,8 +53,8 @@ main{padding:26px 0 60px}
 .now .pill,.now .pill.do,.now .pill.own,.now .pill.pre{background:rgba(255,255,255,.18);color:#fff}.now a.ln span:first-child{flex:1}.now a.ln .pill{flex:none}.now .tag{font-size:12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:0 8px;margin-inline-start:6px;white-space:nowrap}
 .now .go{display:inline-flex;margin-top:16px;background:#fff;color:var(--tl);font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;min-height:44px;align-items:center}
 .now .cnt{margin-inline-start:12px;font-size:14px}
-.urg{display:grid;gap:10px;align-content:start}
-.urg h2{font-size:22px;margin-bottom:4px}
+.urg .ug{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.hero .yr h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}.hero .yr .lead{color:var(--mut);margin:0 0 12px}.hero .yr .year{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .yr .year a{min-height:72px}@media(max-width:860px){.hero .yr .year{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.urg h2{margin-bottom:12px}
 .urg a{display:block;border:1px solid var(--rule);border-inline-start:5px solid var(--warn);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
 .urg a b{display:block}.urg a span{color:var(--mut);font-size:14px}
 </style>
@@ -331,8 +331,8 @@ function home(){
  const x=mon(curM);const [a,b]=count(curM);
  const items=x[2].slice(0,5).map(it=>`<li><a class="ln" href="#${mid(curM)}"><span>${esc(strip(it[0]))}</span>${pill(it[0])}</a></li>`).join('');
  return `<div class="hero"><section class="now"><div class="k">${today.getFullYear()}년 ${curM} · 오늘 ${today.getMonth()+1}. ${today.getDate()}.</div><h1>${curM} 할 일</h1><p>${esc(x[1])}</p><ul>${items}</ul><a class="go" href="#${mid(curM)}">${curM} 업무 열기</a><span class="cnt">남은 일 ${a-b}개 (이달 모두 ${a}개)</span></section>
- <section class="urg"><h2>급할 때</h2>${CASES.filter(c=>c.grp==='급할 때').map(c=>`<a href="#${c.id}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</section></div>
- <section class="sec"><h2>한 해 흐름</h2><p class="lead">칸을 누르면 그달 할 일이 열립니다. 학년도 순서(3월~다음 해 2월)입니다.</p><div class="year">${ORDER.map(m=>{const y=mon(m);return `<a href="#${mid(m)}" class="${m===curM?'cur':''}"><b>${m}</b>${esc(y[1])}</a>`}).join('')}</div></section>
+ <section class="yr"><h2>한 해 흐름</h2><p class="lead">칸을 누르면 그달 할 일이 열립니다. 이번 달은 진하게 표시됩니다.</p><div class="year">${ORDER.map(m=>{const y=mon(m);return `<a href="#${mid(m)}" class="${m===curM?'cur':''}"><b>${m}</b>${esc(y[1])}</a>`}).join('')}</div></section></div>
+ <section class="sec urg"><h2>급할 때</h2><div class="ug">${CASES.filter(c=>c.grp==='급할 때').map(c=>`<a href="#${c.id}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</div></section>
  <section class="sec"><h2>준비 시작 시점</h2><p class="lead">대회·행사는 전년도 시기보다 2~3주 앞서 준비를 시작합니다. 예정 시기는 전년도 기준이며 요강이 오면 바로 맞춥니다.</p>${prepTable()}</section>
  <section class="sec"><h2>상황별 업무</h2><p class="lead">일이 생겼을 때 처음부터 끝까지 순서대로 봅니다.</p>${caseGrid()}</section>
  <section class="sec"><h2>학교에 보낼 링크</h2><p class="lead">학교 담당교사 문의에는 처리 순서 페이지 링크를 바로 보냅니다.</p><div class="grid">${SCHOOL.slice(0,6).map(([g,a])=>`<div class="box"><h3>${esc(g)}</h3>${a.map(([t,p])=>`<a class="li" href="${KJ+p}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`).join('')}</div><p><a href="#links">링크 복사·안내 문구까지 모두 보기</a></p></section>
