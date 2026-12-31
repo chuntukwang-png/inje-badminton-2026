@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체육장학사 업무 가이드</title>
+<meta name="claude:search" content="교육지원청 체육 장학사가 한 해 학교체육 업무를 월별·상황별로 찾아보는 업무 가이드입니다. 이달 할 일 체크리스트, 상황별 처리 순서, 학교운동부 기준표, 허용일수 계산기, 내려받는 서식과 공문 문구를 담았습니다. 학교운동부 업무 매뉴얼, 체육업무 길잡이와 비슷한 형식입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5a6168,#9aa8aa);--tl:light-dark(#0b5d63,#4fb3b9);--tl2:light-dark(#e4f0f0,#13292c);--rule:light-dark(#d9dee0,#24343a);--card:light-dark(#f6f8f8,#111d20);--warn:light-dark(#a3390f,#f08a5d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.2;margin:0}
+a{color:var(--tl)}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center;margin-inline-end:auto}
+.brand b{background:var(--tl);color:#fff;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:15px}
+nav.top{display:flex;gap:2px;overflow-x:auto}
+nav.top a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav.top a[aria-current]{background:var(--tl);color:#fff}
+@media(max-width:700px){nav.top{order:3;width:100%;padding-bottom:6px}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#home"><b>체</b>체육장학사 업무 가이드</a>
+<nav class="top" aria-label="주 메뉴">
+<a href="#home">처음</a><a href="#month">월별</a><a href="#case">상황별</a><a href="#rules">기준표</a><a href="#links">학교 안내</a><a href="#forms">서식·문구</a><a href="#find">찾기</a>
+</nav></div></header>
+
+<style>
+main{padding:26px 0 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.now{background:var(--tl);color:#fff;border-radius:16px;padding:26px}
+.now .k{opacity:.85;font-size:14px}.now h1{font-size:clamp(32px,5vw,48px);margin:6px 0 4px;color:#fff}
+.now p{margin:0 0 14px;opacity:.92}
+.now ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.3)}
+.now li{border-bottom:1px solid rgba(255,255,255,.22)}
+.now label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.now input{width:20px;height:20px;margin-top:3px;accent-color:#fff;flex:none}
+.now .tag{font-size:12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:0 8px;margin-inline-start:6px;white-space:nowrap}
+.now .go{display:inline-flex;margin-top:16px;background:#fff;color:var(--tl);font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;min-height:44px;align-items:center}
+.now .cnt{margin-inline-start:12px;font-size:14px}
+.urg{display:grid;gap:10px;align-content:start}
+.urg h2{font-size:22px;margin-bottom:4px}
+.urg a{display:block;border:1px solid var(--rule);border-inline-start:5px solid var(--warn);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.urg a b{display:block}.urg a span{color:var(--mut);font-size:14px}
+</style>
+<main id="app" class="wrap"></main>
+
+<style>
+.sec{margin-top:36px}.sec>h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}.sec>p.lead{color:var(--mut);margin:0 0 16px}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.year a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--tl2);border-radius:10px;padding:10px 6px;min-height:96px;font-size:13px;line-height:1.35}
+.year a b{font-size:16px;color:var(--tl)}.year a.cur{background:var(--tl);color:#fff}.year a.cur b{color:#fff}
+@media(max-width:760px){.year{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.box{border:1px solid var(--rule);border-radius:14px;padding:16px;background:var(--bg)}
+.box h3{font-size:18px;margin-bottom:8px}
+.box a.li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px;align-items:center}
+.box a.li::after{content:"›";color:var(--tl);font-size:20px}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;background:var(--tl2);color:var(--tl);font-weight:500;white-space:nowrap}
+.pill.do{background:light-dark(#eef1f7,#1b2233);color:light-dark(#36508c,#9fb4e8)}.pill.own{background:light-dark(#fbeee7,#2c1c14);color:var(--warn)}
+.months{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:12px 0 18px}
+.months a{flex:none;padding:10px 14px;border-radius:10px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px}
+.months a[aria-current]{background:var(--tl);border-color:var(--tl);color:#fff}
+.mhead h1{font-size:clamp(32px,5vw,48px)}.mhead p{color:var(--mut);margin:6px 0 0}
+.bar{height:10px;background:var(--tl2);border-radius:99px;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;background:var(--tl)}
+.task{border:1px solid var(--rule);border-radius:14px;padding:16px;margin-top:12px}
+.task h3{font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task ul{list-style:none;margin:10px 0 0;padding:0}
+.task li label{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--rule);cursor:pointer;align-items:flex-start}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--tl);flex:none}
+.task li label:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 52px;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:var(--tl);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.note{background:var(--card);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:15px}
+.note.w{border-inline-start:5px solid var(--warn)}
+.src{font-size:13px;color:var(--mut);margin-top:6px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:500}
+td.k{font-weight:700;white-space:nowrap}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.calc select,.calc input{min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px}
+.out{font-size:28px;font-family:"Noto Serif KR",serif;color:var(--tl);margin-top:12px}
+.form{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);padding:14px 0}
+.form div{flex:1 1 260px}.form .btn{flex:none}.form b{display:block}.form span{font-size:14px;color:var(--mut)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--tl);background:var(--tl);color:#fff;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:transparent;color:var(--tl)}
+pre{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;font:14px/1.7 "Noto Sans KR",sans-serif;max-height:340px;overflow:auto;margin:8px 0 0}
+.search{display:flex;gap:8px;margin:16px 0}.search input{flex:1;min-height:48px;border:1px solid var(--rule);border-radius:12px;padding:8px 14px;font-size:16px;background:var(--bg)}
+.hit{display:block;border-top:1px solid var(--rule);padding:12px 0;text-decoration:none;color:var(--ink)}.hit small{color:var(--mut)}
+mark{background:light-dark(#fff1a8,#5a4b00);color:inherit}
+footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px;padding:22px 0 40px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+</style>
+<footer><div class="wrap">
+교육부·교육청의 공식 사이트가 아닙니다. 학교 담당교사용 처리 순서·양식은 <a href="https://kimju.kr/undongbu/">학교운동부 업무 가이드</a>(kimju.kr)로 연결하며, 그 내용은 해당 사이트에 있습니다. 인제교육지원청 체육 업무(2026년 추진 실적)와 법령, 강원특별자치도교육청 학교체육 주요업무계획(2025)을 바탕으로 정리했습니다. 날짜는 2026년 실적이므로 새 학년도 도교육청 계획과 공문으로 확인한 뒤 결재합니다. 체크한 내용은 이 기기의 브라우저에만 저장됩니다.
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const M=[["3월", "연간 체육업무 시작", [["스포츠강사 전보 적용 [고유]", ["2027. 3. 1.자 전보·순회학교 지정 반영 확인", "계약 상태·복무 관리 안내, 마약검사 일정 안내(매년 실시)"]], ["학교체육주요업무 협의회 [고유]", ["학교 체육업무 담당자 대상", "학사일정, 도 대회, 체육관 대관을 미리 맞추어 연간 체육행사 일정을 한 번에 안내"]], ["강원소년체육대회 출전 준비 [연계]", ["출전 계획 수립, 참가 신청, 종목별 협의회", "규합종목(육상·태권도)은 우리 청이 직접 인솔·예산 집행, 육성종목은 학교로 출전비 교부", "태권도는 2월 대표 선발전 결과로 명단 확정"]], ["학생선수 관리 [도]", ["학기 초 개인 학생선수(클럽 등록 선수) 파악 안내", "최저학력제 적용 과목 선정·안내(학년 초, 학교 내부결재), e-School 신청 안내", "2026년 2학기 최저학력 미도달 학생선수는 3. 1.~8. 31. 출전 제한 대상(진학생 포함), 기초학력보장 프로그램 이수 시 출전 허용"]], ["안내·신청 [도·연계]", ["학생건강체력평가(PAPS) 기본계획 안내, 스포츠꿈나무 특기장려금 신청", "생존수영 시설 수요조사", "1교 1학생 1스포츠·토요스포츠·교내리그 등 예산 신청·선정·재배정"]]]], ["4월", "소년체전·대회 계획", [["강원소년체육대회 [연계]", ["인솔, 복무 처리, 결과 보고", "훈련비 교부"]], ["전국소년체육대회 참가 계획 [연계]", ["강원대회 대표 선발 선수 대상"]], ["학교운동부 운영 [연계·고유]", ["상반기 훈련비 수요조사·교부", "학교운동부지도자 역량강화 연수", "학교운동부지도자관리위원회 구성 확인(2026년은 4. 22. 구성)"]], ["고유 대회 계획 [고유]", ["교육장기 학년별 육상대회 계획 수립, 장소 협조(인제고)", "인제 학교스포츠클럽대회 사전조사·계획 수립(하반기 확대 운영 검토 결과 확인)"]], ["기타 [도]", ["현장지도(체육) 연구대회 참가신청·지도계획 제출 안내", "여학생 체육활동 안내"]]]], ["5월", "전국소년체전·대회 준비", [["전국소년체육대회 [연계]", ["인솔·결과 보고", "평가회"]], ["교육장기 육상대회 준비 [고유]", ["대표자회의, 심판 연수"]], ["학교스포츠클럽대회 준비 [고유]", ["종목별 협의회", "체육관·운동장 시설 협조"]]]], ["6월", "지역 대회 집중", [["교육장기 학년별 육상대회 [고유]", ["심판 운용 계획 수립 → 개최 → 결과 보고", "2026년: 6. 18.(목) 153명 참가"]], ["인제 학교스포츠클럽대회 [고유]", ["종목별 경기 운영(6~7월)", "2026년: 19종목 244명"]], ["도민체육대회 [연계]", ["고등부 참가 계획, 출전비, 복무 처리"]], ["학교운동부 [도]", ["청렴도 향상 자체점검표 취합·제출", "학생선수 폭력피해 실태조사 안내(6~7월)"]], ["기타 [고유]", ["교직원 테니스대회", "교직원 탁구대회 개최 여부와 예산 확인"]]]], ["7월", "상반기 마무리·점검", [["학교체육진흥지역위원회 1차 정기회의 [고유]", ["법정 위원회로 반기별 1회 이상 개최, 체육담당 장학사가 간사", "회의 후 결과 보고(2026년: 7. 15.(수) 개최)"]], ["학교운동부(기숙사) 상반기 정기점검 [연계]", ["7~8월 현장 방문점검(2026년 기준 9교 11개 운동부, 원통고 기숙사 병행)", "학습권: 출결, 대회·훈련 참가 허용일수(초 20일, 중 35일, 고 50일), 최저학력제", "인권(상담, 폭력 예방·인권교육), 학부모 부담금, 지도자 교육 이수, 징계사실유무확인서"]], ["학생선수 [도]", ["1학기 최저학력·기초학력보장 프로그램 이수 현황 조사", "폭력피해 실태조사 진행"]], ["기타 [고유·연계]", ["학교스포츠클럽대회 결과 보고, 도 스포츠클럽축제 출전 안내", "스포츠강사 하계연수"]]]], ["8월", "하반기 대회 준비", [["상반기 정기점검 마무리 [연계]", ["도교육청 결과 제출", "미비 학교 개선 요청, 개선 결과는 동계점검 때 확인"]], ["강원학교스포츠클럽축제 준비 [연계]", ["참가 신청, 선수단 계획"]], ["교육감기 육상·수영대회 [연계]", ["대회 안내, 참가 신청(8~9월)"]], ["도 제출 [도]", ["학생 자세평가(불균형체형) 현장점검 결과 제출", "PAPS 1차 측정 결과 확인(8월 말)"]], ["학생선수 [도]", ["1학기 최저학력 미도달 학생선수는 9. 1.~다음 해 2월 말 출전 제한 대상, 기초학력보장 프로그램 이수 시 출전 허용"]]]], ["9월", "대회·행사 일괄 준비", [["강원학교스포츠클럽축제 [연계]", ["출전 지원: 차량, 숙박, 식비, 단체복", "2026년: 17종목 173명"]], ["교육감기 대회 대표선발 협의회 [고유]", ["교육장기 육상대회 결과를 바탕으로 선발"]], ["전국체육대회 참가 계획 [연계]", ["고등부"]], ["인제교육지원청 학생 드론 축구대회 [고유]", ["계획 수립, 참가 신청(2026년: 5교 7팀 35명)"]], ["기타", ["이동식 생존수영교실(원통초) 점검 결과 제출 [연계]", "특기장려금 추가선정 [도]", "하반기 대회 차량·단체복·숙박 일괄 준비(인계자 의견)"]]]], ["10월", "하반기 대회 운영", [["전국체육대회 [연계]", ["출전비·격려, 복무 처리"]], ["교육감기 육상·수영대회 출전 준비 [연계]", ["출전 계획, 복무 협조, 단체복"]], ["드론 축구대회 [고유]", ["과업지시서 작성, 용역 계약"]], ["인제 사제동행 배드민턴대회 [고유]", ["계획 수립"]], ["기타", ["학교체육 지역협력 협의회 [고유]", "하반기 훈련비 수요조사 [연계]", "현장지도(체육) 연구대회 연구보고서 제출, 기한 내 미제출 시 점수 부여 불가 [도]", "학생선수 폭력피해 실태조사 결과 보고(2026년은 10. 26.) [도]"]]]], ["11월", "교육감기 대회·연말 행정", [["교육감기 학년별 육상·수영대회 [연계]", ["인솔, 결과 보고, 상장 전달, 초과근무확인서 송부", "2026년: 육상 65명(2부 3위), 수영 29명(2부 5위)"]], ["학교운동부 법정 의무교육 [연계]", ["지도자·학생선수 대상 성폭력 예방, 스포츠 인권, 안전교육(2026년은 12. 1. 실시)", "미참석자 파악 후 동계점검 때 확인"]], ["드론 축구대회 개최 [고유]", ["2026년: 11. 28.(토) 원통체육관"]], ["학교운동부 [연계]", ["하반기 훈련비 교부", "교육장 임용 지도자(인제남초 육상) 근무성적 평정자료 제출"]], ["기타", ["PAPS 나이스 통계 최종 마감(2026년은 11. 20.) [도]", "학교체육활성화 유공 표창 결격 심사 후 추천 [도]", "사제동행 배드민턴대회 참가 신청 [고유]", "다음 해 태권도 대표 선발전 계획 수립·신청 안내 [고유]"]]]], ["12월", "연말 마무리·동계 준비", [["사제동행 배드민턴대회 [고유]", ["경기운영담당자 회의 → 대회 개최 → 결과 보고·정산", "입상자는 다음 대회에서 한 단계 높은 급수로 출전하므로 명단 보관"]], ["학교체육진흥지역위원회 2차 정기회의 [고유]", ["2026년: 12. 14.(월) 개최"]], ["지도자·강사 인사 [고유·연계]", ["학교운동부지도자 재계약 요청(행정과)", "초등(특수)학교 스포츠강사 근무성적 평정, 전보내신, 순회학교 지정 의견 제출 안내"]], ["동계 학교운동부 관리 [연계]", ["동계 정기점검 계획 수립·학교 안내, 학부모 부담금 실태조사표 12월 말 학교 제출", "우수 학교운동부 동계 강화훈련(특식비) 지원", "동계(전지)훈련 계획 승인 시 인권·안전 내용 검토 안내"]], ["학생선수 조사 [도]", ["2학기 최저학력·기초학력보장 프로그램 이수 현황 조사 안내", "학생선수 출결처리 현황 전수조사 안내"]]]], ["1월", "동계점검·조사 취합", [["동계 학교운동부 방문점검 [연계]", ["1월 중순~2월 초(2026-27년은 1. 18.~2. 5.), 학교 자체점검표 1월 중순 사전 제출", "상반기 미비사항 개선 증빙, 법정 의무교육 미참석자 이수, 재계약 지도자 징계사실유무확인서 확인"]], ["학생선수 조사 취합 [도]", ["2학기 최저학력 이수 현황, 출결처리 현황 학교 제출(1월 말) → 취합 → 도교육청 제출(2월 초)", "개인정보 포함 자료로 암호 설정 처리"]], ["강원소년체육대회 태권도 대표 선발전 준비 [고유]", ["체급별 신청 현황 정리, 대표자회의", "태권도협회 심판 배치, 구급 지원 확보"]], ["기타", ["체육담당 교원 교육연수 참석 [도]", "스포츠꿈나무 특기장려금 입상실적 제출 [도]", "스포츠강사인사위원회 심의 준비(3. 1.자 전보 발령)", "동계 강화훈련 특식비 집행액 대조(2월 말 지원 종료) [연계]"]]]], ["2월", "선발전·인사·결과 제출", [["강원소년체육대회 태권도 대표 선발전 [고유]", ["체급별 경기 운영, 강원특별자치도태권도협회 심판 배치, 구급 지원", "결과 보고, 대표 명단 통보(3월 출전 계획에 반영)"]], ["스포츠강사 인사 [고유]", ["스포츠강사인사위원회 심의", "3. 1.자 전보 발령·순회학교 지정, 학교 안내"]], ["동계 점검 마무리 [연계]", ["동계 방문점검 결과 정리, 미비 학교 개선 안내", "동계훈련 운영점검표 도교육청 제출(2026-27년은 2. 19.)"]], ["학생선수 조사 제출 [도]", ["2학기 최저학력·출결처리 현황 도교육청 제출(2026-27년은 2. 5.)"]], ["다음 학년도 준비 [도·연계]", ["생존수영·1학생 1스포츠·토요스포츠 신청 안내", "동계 강화훈련(특식비) 지원 종료, 집행액 정리", "새 학년도 도교육청 학교체육 주요업무계획 접수, 연간 일정 확정"]]]]];
+const G={'도':'do','연계':'','고유':'own'};
+const pill=t=>{const m=t.match(/\[(.+?)\]\s*$/);return m?`<span class="pill ${G[m[1].split('·')[0]]??''}">${m[1]}</span>`:''};
+const strip=t=>t.replace(/\s*\[.+?\]\s*$/,'');
+const ORDER=['3월','4월','5월','6월','7월','8월','9월','10월','11월','12월','1월','2월'];
+const mid=m=>'m'+parseInt(m);
+const store={get(k){try{return JSON.parse(localStorage.getItem('pe-guide:'+k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem('pe-guide:'+k,JSON.stringify(v))}catch(e){}}};
+const done=store.get('done')||{};
+const key=(m,i,j)=>`${m}|${i}|${j}`;
+const today=new Date();const curM=(today.getMonth()+1)+'월';
+
+const CASES=[
+{id:'c-injury',grp:'급할 때',t:'학생선수 사고 보고를 받았을 때',s:'유선 보고를 받고, 서면 보고와 공제회 안내까지 챙깁니다.',steps:[
+['상황 확인','다친 정도, 응급처치·이송 여부, 보호자 연락 여부를 먼저 묻습니다. 중대한 사고면 과장님께 바로 보고합니다.'],
+['서면 보고 요청','학교에 사고 경위, 피해 현황, 조치 내용을 담은 사고 보고서를 요청합니다.'],
+['학교안전공제회 안내','학교가 공제회 사고 통지를 따로 하도록 안내합니다.'],
+['도교육청 보고','중대 사고나 대회·전지훈련 중 사고는 도교육청 체육 담당에 보고합니다.'],
+['재발 방지','훈련계획의 안전대책을 다시 보게 하고, 다음 점검 때 조치 결과를 확인합니다.']],
+note:'강원 2025 계획에는 부상 사고를 언제 어디에 알리는지 따로 적혀 있지 않습니다. 새 학년도 계획에서 보고 기한을 확인합니다.'},
+{id:'c-violence',grp:'급할 때',t:'폭력·성폭력 사안을 알았을 때',s:'피해 학생 분리, 신고, 지도자 조치 순서로 갑니다.',steps:[
+['분리와 신고 안내','학교가 지도자의 지도를 즉시 멈추고 피해 학생과 분리하도록 합니다. 경찰·아동보호전문기관 신고 여부를 확인합니다.'],
+['학교폭력 절차 확인','학생 간 사안은 학교폭력 사안 처리 절차를, 지도자 사안은 지도자 비위 절차를 따르도록 구분합니다.'],
+['사안 보고','학교의 사안보고서를 받아 도교육청에 보고합니다.'],
+['스포츠윤리센터 연계','체육계 인권침해·비리 사안은 스포츠윤리센터 신고·조사와 연계되는지 확인합니다.'],
+['후속 확인','피해 학생 보호 조치와 재발 방지 교육을 다음 점검 때 확인합니다.']],
+note:'강원 2025 계획: 지도자가 사임하더라도 징계 절차를 먼저 마치고 사안보고서를 냅니다.'},
+{id:'c-coach',grp:'급할 때',t:'지도자 비위가 생겼을 때',s:'보고, 사실 확인, 학운위 심의, 통보를 끝까지 합니다.',steps:[
+['사실 확인','학교에 비위 내용(학습권 박탈, 폭력, 금품·향응 수수, 입학비리 등)과 근거를 확인합니다.'],
+['학교운동부지도자관리위원회','교육장 임용 지도자 등 우리 청 소관이면 학교운동부지도자관리위원회를 엽니다. 위원회는 사안이 생길 때 개최합니다.'],
+['계약해지 심의','학교 소관 지도자는 학교운영위원회 심의를 거쳐 계약을 해지합니다(「학교체육 진흥법」 제12조제4항).'],
+['보고·통보','처리 절차에 따라 도교육청을 거쳐 교육부와 대한체육회에 보고·통보합니다.'],
+['재채용 제한 확인','징계 정보가 스포츠윤리센터 징계정보시스템에 반영되는지, 재계약 시 징계사실유무확인서로 걸러지는지 확인합니다.']]},
+{id:'c-minimum',grp:'급할 때',t:'최저학력 미도달 문의가 왔을 때',s:'기준 확인, 프로그램 이수, 참가 허용 순서로 답합니다.',steps:[
+['기준 확인','초 50%, 중 40%, 고 30%(해당 학년 교과 평균 대비). 초·중은 5과목, 고는 3과목이며 1과목만 미달해도 대상입니다.'],
+['제한 기간 안내','1학기 미달은 그해 9. 1.~다음 해 2월 말, 2학기 미달은 다음 해 3. 1.~8. 31. 대회 참가가 제한됩니다(시행규칙 제6조의2).'],
+['프로그램 이수','기초학력보장 프로그램을 이수하면 학교장은 참가를 허용해야 합니다(법 제11조제1항 단서, 2024. 12. 20. 개정). 이수 결과는 내부결재로 남깁니다.'],
+['진학·전학','초6·중3 2학기 결과는 진학한 학교에서 적용합니다. 진학 학교가 졸업 학교에 도달 여부를 확인 요청하면 협조합니다(교육부 학교체육 활성화 기본계획).'],
+['조사에 반영','학기별 최저학력·기초학력보장 프로그램 이수 현황 조사에 미도달·미이수 학생을 빠짐없이 적도록 안내합니다.']],
+note:'중학교 자유학기(학년) 다음 학기에는 최저학력제를 적용하지 않습니다. 같은 학교급 안의 전학은 지침에 명문 규정이 없어 이전 학교 결과를 확인해 적용하도록 안내합니다.'},
+{id:'c-check',grp:'학교운동부',t:'학교운동부 정기점검',s:'상반기(7~8월)와 동계(12~2월) 두 번 현장 점검합니다.',steps:[
+['계획 수립','도교육청 안내 공문 접수 후 내부결재 계획을 세웁니다. 대상교·일정·점검단·중점 학교를 정합니다.'],
+['학교 안내','방문 일정, 자체점검표·학부모 부담금 실태조사표·기숙사 점검표 제출 기한, 준비 서류 목록을 공문으로 보냅니다.'],
+['사전 확인','자체점검표와 지난 점검 미비사항, 법정 의무교육 미참석자, 재계약 지도자 징계사실유무확인서를 미리 봅니다.'],
+['현장 점검','학습권(출결, 허용일수, 최저학력, 보충학습), 인권(상담, 교육), 학부모 부담금, 지도자, 기숙사, 동계·전지훈련을 증빙으로 확인합니다.'],
+['결과 처리','결과를 도교육청에 제출하고, 미비 학교에는 개선 사항을 안내해 다음 점검 때 다시 확인합니다.']]},
+{id:'c-found',grp:'학교운동부',t:'운동부 창단·해단 승인',s:'학교 협의부터 도교육청 승인까지 순서를 지킵니다.',steps:[
+['사전 협의','시설, 지도자, 재원, 진학 연계(초-중-고)를 학교와 먼저 협의합니다.'],
+['의견 수렴','교직원·학생·학부모 의견을 모읍니다. 해단은 학부모 과반수 동의가 필요합니다(강원 2025 계획).'],
+['학교운영위원회 심의','창단·해단 계획을 학운위에 올립니다.'],
+['승인 요청','학교가 교육지원청을 거쳐 도교육청에 승인을 요청합니다.'],
+['사후 관리','창단 후 운영계획·지도자 채용, 해단 후 학생선수 진로와 남은 예산 정리를 확인합니다.']],
+note:'강원은 육상·수영·체조를 기초 육성 종목으로 둡니다(강원 2025 계획).'},
+{id:'c-camp',grp:'학교운동부',t:'전지훈련 계획을 받았을 때',s:'1개월 전 계획, 15일 안 결과·정산을 확인합니다.',steps:[
+['계획서 접수','국내 전지훈련도 1개월 전까지 인원·일정·경비가 담긴 계획서를 교육지원청에 내도록 합니다.'],
+['내용 검토','학부모 동의, 학교운영위원회 심의, 숙소·식당 사전점검, 인권·생활지도·안전 대책, 학교장 승인을 봅니다.'],
+['해외 전지훈련','초·중은 정부(공공)기관이 주관하고 학부모 부담이 없을 때만 허용하고, 고교는 학운위 심의로 정합니다.'],
+['결과·정산','끝난 뒤 15일 안에 결과보고서와 정산서를 받습니다.'],
+['부담금 상한','전지훈련 기간 학부모 부담은 중 50만원·고 100만원을 넘지 않게 합니다.']],
+note:'기준은 강원 2025 학교체육 주요업무계획입니다. 새 학년도 계획에서 다시 확인합니다.'},
+{id:'c-move',grp:'학교운동부',t:'체육특기자 전학 심의',s:'전출·전입교 검토, 전입교 심의, 지원청 심의·승인 순서입니다.',steps:[
+['검토 요청','전출교와 전입 희망교에 검토 요청 공문을 보냅니다.'],
+['전입교 심의','전입교 전·편입학 심의위원회가 심의합니다. 입상 실적이 없으면 체력검사를 먼저 합니다.'],
+['정원 확인','전입교 일반 정원에 자리가 있어야 합니다.'],
+['지원청 심의·승인','교육지원청이 심의해 승인하고 결과를 두 학교에 알립니다.'],
+['학적·학생선수 관리','전학 후 허용일수, 최저학력 결과, 개인 학생선수 등록이 넘어갔는지 확인합니다.']]},
+{id:'c-game',grp:'대회',t:'대회 인솔(소년체전·교육감기)',s:'출전 계획, 인솔, 결과 보고, 정산 순서입니다.',steps:[
+['출전 계획','종목·선수·임원 명단, 차량·숙박·식비·단체복, 예산을 정합니다. 규합종목은 우리 청이 직접, 육성종목은 학교로 출전비를 교부합니다.'],
+['학교 협조','학교장 확인서(허용일수·최저학력), 보호자 참가동의서, 인솔교원 복무 협조를 받습니다.'],
+['인솔·운영','선수 안전과 출결을 관리합니다. 대회 참가는 출석인정결석으로 처리됩니다.'],
+['결과 보고','성적 정리, 상장 전달, 초과근무확인서 송부, 결과 보고를 합니다.'],
+['정산·평가','예산 정산 후 평가회에서 다음 해 개선점을 남깁니다.']]},
+{id:'c-hire',grp:'지도자·강사',t:'지도자 평정과 재계약',s:'12월 말 기준 평정, 1개월 전 통보, 재계약 요청입니다.',steps:[
+['평정','교육장 임용 지도자는 매년 12월 말 기준으로 교감이 평정하고 학교장이 승인합니다.'],
+['결과 통보','계약 종료 1개월 전에 알리고, 통보 후 7일 안에 이의신청을 받습니다. 60점 이하는 재임용에서 제외합니다.'],
+['서류 확인','징계사실유무확인서(스포츠윤리센터), 범죄경력 조회, 자격증, 기본·보수교육 이수를 확인합니다.'],
+['재계약 요청','행정과에 재계약을 요청합니다(2026년은 11월 평정자료 제출, 12월 요청).'],
+['신규 채용','결원이면 선발전형 7일 전까지 공고하고(급한 결원은 3일), 체육지도자 자격증 소지자만 채용합니다.']],
+note:'평정·채용 기준은 강원 2025 계획입니다.'},
+{id:'c-instructor',grp:'지도자·강사',t:'스포츠강사 평정·전보',s:'평정, 전보내신, 인사위원회, 3. 1.자 발령입니다.',steps:[
+['근무성적 평정 안내','12월에 학교로 평정 안내 공문을 보냅니다.'],
+['전보내신·순회 의견','전보내신서와 순회학교 지정 의견을 받습니다. 순회학교는 학교장 협의가 아니라 스포츠강사인사위원회에서 정합니다.'],
+['인사위원회','스포츠강사인사위원회 심의로 전보와 순회학교를 정합니다.'],
+['발령·안내','3. 1.자 전보 발령 후 학교에 안내합니다.'],
+['연중 관리','인건비·수당 소요액 제출, 하계연수, 법정 의무교육, 매년 마약검사를 챙깁니다.']]},
+{id:'c-committee',grp:'협의체',t:'학교체육진흥지역위원회',s:'반기별 1회 이상 정기회의, 장학사가 간사입니다.',steps:[
+['위원 확인','임기와 위촉 상태를 확인하고 필요하면 새로 위촉합니다.'],
+['안건 준비','상·하반기 학교체육 추진 실적, 대회·예산, 시설 개선, 다음 계획을 안건으로 만듭니다.'],
+['회의 개최','정기회의를 열고 회의록을 작성합니다(2026년: 7. 15., 12. 14.).'],
+['결과 보고','결과를 내부 보고하고 필요한 사항을 다음 계획에 반영합니다.']],
+note:'근거: 「학교체육 진흥법」 제16조와 도 조례.'},
+{id:'c-events',grp:'대회',t:'우리 청 고유 대회 운영',s:'육상, 스포츠클럽, 드론 축구, 배드민턴, 태권도 선발전입니다.',steps:[
+['교육장기 학년별 육상대회(6월)','4월 계획·장소 협조 → 5월 대표자회의·심판 연수 → 6월 개최. 교육감기 대표 선발을 겸합니다.'],
+['학교스포츠클럽대회(6~7월)','4월 사전조사 → 5월 협의회·시설 협조 → 경기 운영 → 7월 결과 보고, 도 축제 출전 안내.'],
+['학생 드론 축구대회(11월)','9월 계획·신청 → 10월 과업지시서·용역 → 11월 개최 → 12월 결과 보고.'],
+['사제동행 배드민턴대회(12월)','10월 계획 → 11월 신청 → 12월 경기운영담당자 회의·대회. 입상자는 다음 대회 급수를 올립니다.'],
+['태권도 대표 선발전(1~2월)','11월 계획·신청 안내 → 체급별 정리 → 대표자회의 → 협회 심판·구급 지원 → 결과 통보.']],
+note:'대회일은 학사일정, 도 대회, 체육관 대관을 함께 보고 정합니다. 하반기 대회의 차량·단체복·숙박은 9월에 일괄 준비합니다.'},
+{id:'c-hand',grp:'협의체',t:'담당자가 바뀔 때',s:'진행 중인 일, 남은 기한, 연락처를 먼저 넘깁니다.',steps:[
+['진행 중인 일','인사(스포츠강사), 선발전, 동계 점검·강화훈련, 이월 공사처럼 해를 넘기는 일부터 정리합니다.'],
+['기한','도 제출 기한(최저학력·출결 조사, 동계점검 결과)과 학교 제출 기한을 달력에 옮깁니다.'],
+['문서','생산문서 번호와 학교별 점검 결과, 미비사항, 지도자 현황을 넘깁니다(개인정보는 내부 문서로만).'],
+['협력 기관','인제군청·인제군체육회, 종목 협회, 도교육청 체육 담당 연락 창구를 적습니다.']]},
+];
+
+const KJ='https://kimju.kr/undongbu/#/';
+const KL={'c-injury':[['선수가 다쳤을 때','case/injury']],'c-violence':[['폭력·성폭력을 알았을 때','case/violence']],'c-coach':[['지도자 비위가 생겼을 때','case/coachbad']],
+'c-minimum':[['최저학력에 못 미쳤을 때','case/minimum'],['이스쿨 보충학습','case/eschool']],'c-check':[['교육청 점검 준비','case/check'],['연간 운영계획과 심의','case/start'],['학부모부담금과 후원금','case/money']],
+'c-found':[['운동부 창단과 해제','case/found']],'c-camp':[['전지훈련 갈 때','case/camp'],['학부모부담금과 후원금','case/money']],'c-move':[['전입학·특기자·운동 포기','case/move']],
+'c-game':[['대회에 나갈 때','case/game'],['출석인정결석 처리','case/attend'],['개인학생선수가 있을 때','case/solo']],'c-hire':[['지도자 채용과 재계약','case/coach'],['필수교육 챙기기','case/teach']],'c-hand':[['담당자가 바뀔 때','case/hand']]};
+const SCHOOL=[
+['한 해 운영',[['연간 운영계획과 심의','case/start','2월 학교운영위원회 심의, 부담금·지도자 안건'],['교육청 점검 준비','case/check','정기점검 전 자체 확인'],['담당자가 바뀔 때','case/hand','운동부 담당교사 인수인계']]],
+['대회와 출결',[['대회에 나갈 때','case/game','참가 계획부터 결과·정산 공개까지'],['출석인정결석 처리','case/attend','허용일수 관리와 남은 일수 계산'],['개인학생선수가 있을 때','case/solo','운동부 밖 선수 파악·관리']]],
+['학습권',[['이스쿨 보충학습','case/eschool','결손 시간별 보충학습'],['최저학력에 못 미쳤을 때','case/minimum','미도달 확인과 기초학력보장 프로그램']]],
+['지도자',[['지도자 채용과 재계약','case/coach','공고, 서류, 재계약'],['필수교육 챙기기','case/teach','폭력 예방·인권·도핑방지 교육']]],
+['훈련·안전',[['전지훈련 갈 때','case/camp','계획·심의·결과 보고'],['선수가 다쳤을 때','case/injury','응급처치와 보고'],['기숙사 운영','case/dorm','기숙사 규정과 점검']]],
+['폭력·비위·청렴',[['폭력·성폭력을 알았을 때','case/violence','분리와 신고'],['지도자 비위가 생겼을 때','case/coachbad','보고와 징계'],['학부모부담금과 후원금','case/money','심의·회계·공개'],['청렴 업무와 간담회','case/clean','서약서·서한문·간담회']]],
+['학생 이동',[['전입학·특기자·운동 포기','case/move','전학·포기 절차']]],
+['자료',[['교육 자료(연수·교재·영상)','edu','온라인 연수, 찾아오는 교육, 교재'],['학교용 양식','forms','학교 담당교사용 한글 서식'],['자주 묻는 질문','qna','학교 담당교사 질문 모음'],['강원 지침 요약','region','시도별 차이에서 강원 선택']]]];
+const SITES=[
+['신고·교육',[['스포츠윤리센터','https://www.k-sec.or.kr','인권침해·비리 상담과 신고, 현장 교육 신청'],['스포츠윤리 온라인 교육','https://edu.k-sec.or.kr','폭력 예방·인권 온라인 연수(이수증)'],['도핑방지 온라인 교육','https://edu.kada.or.kr','한국도핑방지위원회 교육'],['한국도핑방지위원회','https://www.kada-ad.or.kr','금지약물 검색, 교육 요청'],['체육지도자 연수','https://edu.kspo.or.kr','학교운동부지도자 기본·보수교육']]],
+['조회·처리',[['징계정보시스템','https://dis.k-sec.or.kr','지도자 징계사실유무확인서 발급'],['체육지도자 자격 확인','https://sqms.kspo.or.kr','자격증 진위 확인'],['이스쿨(e-School)','https://www.e-school.or.kr','학생선수 온라인 보충학습'],['학교안전사고보상지원시스템','https://www.schoolsafe.or.kr','사고 통지와 공제급여 청구']]],
+['법령·자료',[['학교체육 진흥법','https://www.law.go.kr/법령/학교체육진흥법','최저학력, 학습권, 지도자'],['학교체육 진흥법 시행규칙','https://www.law.go.kr/법령/학교체육진흥법시행규칙','최저학력 기준·제한 기간'],['학교체육포털','https://www.cspep.or.kr','학교체육진흥회 자료'],['대한체육회','https://www.sports.or.kr','대회와 종목단체']]]];
+
+const RULES=[
+['출석인정 허용일수','초 20일(120시간), 중 35일(210시간), 고 50일(300시간). 6시간이 1일. 국가대표와 전국(동계·소년)체전·지역예선은 넣지 않음','강원 2025 계획'],
+['최저학력 기준','해당 학년 교과 평균의 초 50%, 중 40%, 고 30%. 초4~고3. 초·중 5과목, 고 3과목','시행규칙 제6조'],
+['최저학력 제한 기간','1학기 미달: 9. 1.~다음 해 2월 말 / 2학기 미달: 다음 해 3. 1.~8. 31.','시행규칙 제6조의2'],
+['기초학력보장 프로그램','학기당 60시간 이상(초·중 과목당 12시간, 고 과목당 20시간). 이수하면 참가 허용 의무','법 제11조, 강원 2025 계획'],
+['e-School 보충학습','하루 결손 1~2시간이면 1시간, 3시간 이상이면 2시간(1일 최대 2시간)','강원 2025 계획'],
+['학생선수 상담','월 1회 의무, 별도 상담일지 작성·보관','강원 2025 계획'],
+['지도자 교육','기본교육 채용 후 1년 이내, 보수교육 2년 주기, 인권교육 학기별 1회 1시간 이상, (성)폭력 예방교육 연 2회 2시간 이상, 도핑방지교육 연 1회 1시간 이상','도 점검표(2026)'],
+['학부모 부담금','월 중 30만원·고 70만원, 전지훈련 중 50만원·고 100만원 이하. 학운위 심의, 학교회계 편입, 집행 결과 공개','강원 2025 계획'],
+['전지훈련','1개월 전 계획서, 끝난 뒤 15일 안 결과·정산. 해외는 초·중 공공기관 주관·부담 없음일 때만','강원 2025 계획'],
+['기숙사','초등은 운영 불가. 원거리(1시간 이상) 학생 대상, 운영 규정·일지, 전기·소방·가스 상시 점검','강원 2025 계획'],
+['지도자 채용','체육지도자 자격증 소지자만, 선발전형 7일 전 공고(급한 결원 3일), 계약기간 1. 1.~12. 31.','강원 2025 계획'],
+['지도자 평정','12월 말 기준, 60점 이하 재임용 제외, 통보 후 7일 이내 이의신청','강원 2025 계획'],
+['지역위원회','반기별 1회 이상 정기회의, 체육담당 장학사가 간사','법 제16조, 도 조례'],
+];
+
+const FORMS=[
+['monthly-plan.hwpx','2027 체육업무 월별 추진 일정','3월부터 다음 해 2월까지 업무를 달별로 정리한 한글 파일','인계'],
+['prep-list.hwpx','점검 시 학교 준비 서류 목록(한글)','사전 제출 서류와 분야별 확인 서류 체크표','점검'],
+['prep-list.xlsx','점검 시 학교 준비 서류 목록(엑셀)','학교가 준비·해당 없음을 표시하는 엑셀판','점검'],
+['team-checklist.xlsx','학교운동부 운영 준수사항 점검표(학교용)','도교육청 서식에서 학교용 시트만 남긴 파일','점검'],
+['parent-fee.xlsx','학교운동부 학부모 부담금 실태조사표','도교육청 서식','점검'],
+['dorm-check.xlsx','학교운동부 기숙사 점검표','도교육청 서식','점검'],
+['attend-survey.xlsx','학생선수 출결처리 현황(학교용)','도 서식에 작성 안내 시트를 더한 학교 배포용','학생선수'],
+['minimum-survey.xlsx','최저학력 기초학력보장 프로그램 이수 현황(학교용)','도 서식에 작성 안내 시트를 더한 학교 배포용','학생선수'],
+];
+
+const TEXTS=[
+['점검 안내 공문(학교 발송)',`[제목] [협조] 2026-27 학교운동부 동계 방문 점검 실시 안내 및 자료 제출 요청
+
+1. 관련: 강원특별자치도교육청 문화체육특수교육과-20658(2026. 12. 21.)
+2. 학교운동부 동계훈련 운영 점검을 통한 학생선수의 조화로운 성장 지원을 위하여 2026-27 학교운동부 동계 방문 점검을 다음과 같이 실시하오니, 학교에서는 자체점검 후 관련 자료를 기한 내 제출하여 주시기 바랍니다.
+  가. 점검기간: 2027. 1. 18.(월)~2027. 2. 5.(금)
+  나. 점검대상: 학교운동부 운영학교(기숙사 운영교는 병행 점검)
+  다. 점검내용: 동계훈련 계획(전지훈련 포함) 및 훈련, 안전, 학교운동부지도자 재계약 등 운영 준수사항
+  라. 제출사항
+    1) 학부모 부담금 실태조사표: 2026. 12. 30.(수) 17:00까지
+    2) 학교운동부 운영 준수사항 점검표(학교용): 2027. 1. 15.(금) 17:00까지
+    3) 재계약(예정) 지도자 징계사실유무확인서: 방문 점검 전까지
+  마. 협조사항: 지난 점검 미비사항과 법정 의무교육 미참석 관련 개선 사항은 별도 제출 없이 방문 점검 시 증빙으로 확인
+
+붙임  1. 방문 점검 실시 안내 1부.  2. 점검표(학교용) 1부.  3. 학부모 부담금 실태조사표 1부.
+      4. 기숙사 점검표 1부.  5. 학교 준비 서류 목록 1부.  끝.`],
+['최저학력·출결 조사 공문(학교 발송)',`[제목] [제출] 학생선수 출결관리 및 최저학력 기준 기초학력보장 프로그램 이수 현황 조사
+
+1. 관련: 강원특별자치도교육청 문화체육특수교육과-(번호)(날짜)
+2. 학생선수 학습권 보장을 위한 기초자료로 활용하고자 학생선수 출결처리 현황 및 최저학력 기준 기초학력보장 프로그램 이수 현황을 조사하오니 기한 내 제출하여 주시기 바랍니다.
+  가. 조사대상: 학교운동부 운영학교 및 개인 활동 학생선수가 있는 학교(동호인 선수 제외)
+  나. 조사방법: 나이스 [체육]-[학교운동부관리]-[학생선수출결관리], [최저학력제관리]
+  다. 제출: 붙임 서식, (기한)까지 공문 제출(개인정보 파일 암호 설정)
+  라. 학생선수가 없는 학교는 이음톡으로 '해당 없음' 회신
+
+붙임  1. 학생선수 출결처리 현황(학교용) 1부.
+      2. 최저학력 기초학력보장 프로그램 이수 현황(학교용) 1부.  끝.`],
+['최저학력 진학 문의 답변(메신저)',`선생님, 안녕하세요. 인제교육지원청 체육 담당 장학사입니다.
+
+■ 결론
+6학년 2학기에 최저학력에 도달하지 못한 학생선수는 중학교 진학 후 다음 해 3. 1.~8. 31.(중1 1학기) 동안 대회 참가 제한 대상입니다. 다만 기초학력보장 프로그램을 이수하면 학교장은 대회 참가를 허용해야 합니다. 진학 학교가 6학년 2학기 도달 여부를 확인 요청하므로, 미도달 과목과 프로그램 이수 결과를 내부결재로 정리해 두시고 요청이 오면 제공해 주세요.
+
+■ 근거
+1. 「학교체육 진흥법」 제11조제1항(2024. 12. 20. 개정): 기초학력보장 프로그램을 이수한 경우 참가 허용
+2. 같은 법 시행규칙 제6조의2: 2학기 미도달 시 다음 해 3. 1.~8. 31. 참가 제한
+3. 교육부 학교체육 활성화 기본계획: 상급학교 진학 후 직전 학년(초6·중3 2학기) 도달 여부 확인 요청 시 협조`],
+['사고 보고 요청(메신저)',`선생님, 체육 담당 장학사입니다. 오늘 알려 주신 학생선수 사고 관련하여 사고 경위(일시·장소·상황), 부상 정도와 응급처치·이송 내용, 보호자 연락, 향후 조치를 담은 사고 보고서를 오늘 중 보내 주세요. 학교안전공제회 사고 통지도 함께 진행해 주시기 바랍니다.`],
+];
+
+const $=s=>document.querySelector(s);const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mon=m=>M.find(x=>x[0]===m);
+const count=m=>{const x=mon(m);let a=0,b=0;x[2].forEach((it,i)=>it[1].forEach((s,j)=>{a++;if(done[key(m,i,j)])b++}));return[a,b]};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+
+function home(){
+ const x=mon(curM);const [a,b]=count(curM);
+ const items=x[2].slice(0,5).map((it,i)=>`<li><label><input type="checkbox" data-k="${key(curM,i,0)}" ${done[key(curM,i,0)]?'checked':''}><span>${esc(strip(it[0]))}${pill(it[0])}</span></label></li>`).join('');
+ return `<div class="hero"><section class="now"><div class="k">${today.getFullYear()}년 ${curM} · 오늘 ${today.getMonth()+1}. ${today.getDate()}.</div><h1>${curM} 할 일</h1><p>${esc(x[1])}</p><ul>${items}</ul><a class="go" href="#${mid(curM)}">${curM} 업무 열기</a><span class="cnt">남은 일 ${a-b}개 (이달 모두 ${a}개)</span></section>
+ <section class="urg"><h2>급할 때</h2>${CASES.filter(c=>c.grp==='급할 때').map(c=>`<a href="#${c.id}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</section></div>
+ <section class="sec"><h2>한 해 흐름</h2><p class="lead">칸을 누르면 그달 할 일이 열립니다. 학년도 순서(3월~다음 해 2월)입니다.</p><div class="year">${ORDER.map(m=>{const y=mon(m);return `<a href="#${mid(m)}" class="${m===curM?'cur':''}"><b>${m}</b>${esc(y[1])}</a>`}).join('')}</div></section>
+ <section class="sec"><h2>상황별 업무</h2><p class="lead">일이 생겼을 때 처음부터 끝까지 순서대로 봅니다.</p>${caseGrid()}</section>
+ <section class="sec"><h2>학교에 보낼 링크</h2><p class="lead">학교 담당교사 문의에는 처리 순서 페이지 링크를 바로 보냅니다.</p><div class="grid">${SCHOOL.slice(0,6).map(([g,a])=>`<div class="box"><h3>${esc(g)}</h3>${a.map(([t,p])=>`<a class="li" href="${KJ+p}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`).join('')}</div><p><a href="#links">링크 복사·안내 문구까지 모두 보기</a></p></section>
+ <section class="sec"><h2>자주 쓰는 서식</h2>${FORMS.slice(0,4).map(formRow).join('')}<p><a href="#forms">서식 ${FORMS.length}개와 공문 문구 ${TEXTS.length}개 모두 보기</a></p></section>`;
+}
+function caseGrid(){const g=[...new Set(CASES.map(c=>c.grp))];return `<div class="grid">${g.map(n=>`<div class="box"><h3>${n}</h3>${CASES.filter(c=>c.grp===n).map(c=>`<a class="li" href="#${c.id}">${esc(c.t)}</a>`).join('')}</div>`).join('')}</div>`}
+function month(m){
+ const x=mon(m);const [a,b]=count(m);
+ return `<div class="months">${ORDER.map(o=>`<a href="#${mid(o)}" ${o===m?'aria-current="page"':''}>${o}</a>`).join('')}</div>
+ <div class="mhead"><h1>${m} 할 일</h1><p>${esc(x[1])} · 구분: <span class="pill do">도</span> 도교육청 주관 <span class="pill">연계</span> 도 계획을 지역에서 운영 <span class="pill own">고유</span> 우리 청 자체</p></div>
+ <div class="bar"><i style="width:${a?Math.round(b/a*100):0}%"></i></div><div class="src">${b}/${a} 완료 · 체크는 이 기기에만 저장</div>
+ ${x[2].map((it,i)=>`<div class="task"><h3>${esc(strip(it[0]))} ${pill(it[0])}</h3><ul>${it[1].map((s,j)=>`<li><label><input type="checkbox" data-k="${key(m,i,j)}" ${done[key(m,i,j)]?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul></div>`).join('')}
+ <div class="note">날짜는 2026년 추진 실적입니다. 새 학년도 도교육청 계획과 공문으로 확인합니다.</div>`;
+}
+function oneCase(c){return `<p><a href="#case">‹ 상황별 업무</a></p><h1 style="font-size:clamp(30px,4.5vw,44px)">${esc(c.t)}</h1><p style="color:var(--mut)">${esc(c.s)}</p><ol class="steps">${c.steps.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ol>${c.note?`<div class="note w">${esc(c.note)}</div>`:''}${KL[c.id]?`<section class="sec"><h2>학교에 안내할 링크</h2><p class="lead">학교 담당교사가 처리 순서와 학교용 양식을 볼 수 있는 페이지입니다. 링크나 안내 문구를 복사해 이음톡으로 보냅니다.</p>${KL[c.id].map(([t,p])=>linkRow(t,KJ+p,'')).join('')}</section>`:''}`}
+function linkRow(t,u,d){return `<div class="form"><div><b>${esc(t)}</b><span>${esc(d||u.replace('https://',''))}</span></div><a class="btn g" href="${esc(u)}" target="_blank" rel="noopener">열기</a><button class="btn g" data-u="${esc(u)}">링크 복사</button><button class="btn" data-m="${esc(t)}" data-u="${esc(u)}">안내 문구 복사</button></div>`}
+function links(){return `<h1 style="font-size:clamp(30px,4.5vw,44px)">학교 안내 링크</h1><p style="color:var(--mut)">학교 담당교사에게 보낼 링크 모음입니다. 학교운동부 업무 처리 순서와 양식은 '학교운동부 업무 가이드'(kimju.kr)로, 신고·교육·조회는 공식 기관 누리집으로 연결합니다.</p>
+ <div class="note">학교운동부 업무 가이드는 교사가 만든 비공식 사이트입니다. 강원 기준은 2025년 계획으로 정리되어 있으니, 안내할 때 도교육청 새 계획과 다른 점은 함께 알려 줍니다.</div>
+ ${SCHOOL.map(([g,a])=>`<section class="sec"><h2>${esc(g)}</h2>${a.map(([t,p,d])=>linkRow(t,KJ+p,d)).join('')}</section>`).join('')}
+ <section class="sec"><h2>공식 기관 누리집</h2>${SITES.map(([g,a])=>`<h3 style="margin-top:18px">${esc(g)}</h3>${a.map(([t,u,d])=>linkRow(t,u,d)).join('')}`).join('')}</section>`}
+function rules(){return `<h1 style="font-size:clamp(30px,4.5vw,44px)">기준표</h1><p style="color:var(--mut)">점검과 학교 문의에 자주 쓰는 숫자입니다. 출처 칸의 자료로 확인합니다.</p>
+ <table class="stack"><thead><tr><th>항목</th><th>기준</th><th>출처</th></tr></thead><tbody>${RULES.map(r=>`<tr><td class="k">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+ <section class="sec"><h2>남은 허용일수 계산</h2><p class="lead">학교 문의나 점검 때 학생선수의 남은 출석인정 허용일수를 셉니다. 6시간을 1일로 봅니다.</p>
+ <div class="calc"><label>학교급<select id="lv"><option value="20">초등학교(20일)</option><option value="35">중학교(35일)</option><option value="50">고등학교(50일)</option></select></label>
+ <label>사용한 일수<input id="ud" type="number" min="0" inputmode="numeric" value="12"></label>
+ <label>추가 사용 시간(지각·조퇴·결과)<input id="uh" type="number" min="0" inputmode="numeric" value="4"></label></div>
+ <div class="out" id="res"></div><div class="src">예시 값이 들어 있습니다. 국가대표와 전국(동계·소년)체전·지역예선 참가는 빼고 넣습니다.</div></section>`}
+const inClaude=!!window.claude;
+function formRow(f){const ext=f[0].split('.').pop(),nm=f[1].replace(/[^\p{L}\p{N} ._-]/gu,'')+'.'+ext;return `<div class="form"><div><b>${esc(f[1])}</b><span>${esc(f[2])} · ${ext==='hwpx'?'한글':'엑셀'}</span></div><span class="pill">${esc(f[3])}</span>${inClaude?`<button class="btn" data-f="${f[0]}" data-n="${esc(f[1])}">받기</button>`:`<a class="btn" href="forms/${f[0]}" download="${esc(nm)}">받기</a>`}</div>`}
+function forms(){return `<h1 style="font-size:clamp(30px,4.5vw,44px)">서식·문구</h1><p style="color:var(--mut)">받은 뒤 연도·문서번호·기한을 새 학년도에 맞게 고쳐 씁니다.</p>
+ <section class="sec"><h2>서식 ${FORMS.length}개</h2>${FORMS.map(formRow).join('')}</section>
+ <section class="sec"><h2>학교 담당교사용 양식</h2><p class="lead">연간 운영계획, 대회 참가, 훈련·상담, 지도자, 청렴, 간담회 양식은 학교운동부 업무 가이드에서 받도록 안내합니다.</p>${linkRow('학교운동부 업무 가이드 양식 모음',KJ+'forms','기안 문구, 연간 계획·심의, 대회 참가, 지도자, 청렴, 간담회·교육')}${linkRow('교육 자료(연수·교재·영상)',KJ+'edu','필수교육 계획과 교재, 온라인 연수')}</section>
+ <section class="sec"><h2>공문·메신저 문구</h2><p class="lead">복사해서 업무관리시스템이나 이음톡에 붙여 씁니다. 2026년 예시입니다.</p>${TEXTS.map((t,i)=>`<div class="box" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3>${esc(t[0])}</h3><button class="btn g" data-c="${i}">복사</button></div><pre>${esc(t[1])}</pre></div>`).join('')}</section>
+ <section class="sec"><h2>도교육청 원문</h2><p class="lead">공식 서식과 지침은 원문에서 받습니다.</p><div class="form"><div><b>2025 강원특별자치도교육청 학교체육 주요업무계획</b><span>창단·해단 서식(참고Ⅰ-1~8) 등 첨부</span></div><a class="btn g" href="https://gwijed.gwe.go.kr/boardCnts/view.do?boardID=56107&boardSeq=7680881&lev=0&m=030501&s=kwije&page=1">원문 열기</a></div><div class="form"><div><b>고등학교 체육특기자 전형 계획·서식</b><span>강원특별자치도교육청 누리집</span></div><a class="btn g" href="https://www.gwe.go.kr/main/bbs/view.do?bbsSn=55051&key=bTIzMDcyMTA2MDM1MTM=">원문 열기</a></div></section>`}
+function find(q=''){return `<h1 style="font-size:clamp(30px,4.5vw,44px)">찾기</h1><form class="search" id="sf"><input id="q" type="search" placeholder="전지훈련, 허용일수, 평정, 선발전" value="${esc(q)}" aria-label="업무·서식 찾기"><button class="btn">찾기</button></form><div id="hits"></div>`}
+function index(){const r=[];M.forEach(m=>m[2].forEach(it=>r.push({h:'#'+mid(m[0]),t:strip(it[0]),s:m[0]+' · '+it[1].join(' / ')})));CASES.forEach(c=>r.push({h:'#'+c.id,t:c.t,s:'상황별 · '+c.steps.map(s=>s[0]+' '+s[1]).join(' ')}));RULES.forEach(x=>r.push({h:'#rules',t:x[0],s:'기준표 · '+x[1]}));FORMS.forEach(f=>r.push({h:'#forms',t:f[1],s:'서식 · '+f[2]}));TEXTS.forEach(t=>r.push({h:'#forms',t:t[0],s:'문구 · '+t[1].slice(0,120)}));return r}
+const IDX=index();
+function runFind(q){const w=q.trim().split(/\s+/).filter(Boolean);const h=$('#hits');if(!w.length){h.innerHTML='<p class="src">낱말을 넣으면 월별 업무, 상황별 순서, 기준표, 서식에서 찾습니다.</p>';return}
+ const hl=s=>{let o=esc(s);w.forEach(x=>{o=o.split(esc(x)).join('<mark>'+esc(x)+'</mark>')});return o};
+ const res=IDX.filter(r=>w.every(x=>(r.t+r.s).includes(x)));
+ h.innerHTML=res.length?res.map(r=>`<a class="hit" href="${r.h}"><b>${hl(r.t)}</b><br><small>${hl(r.s.slice(0,180))}</small></a>`).join(''):'<p>찾은 결과가 없습니다. 다른 낱말로 찾아보세요.</p>'}
+
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+function route(){
+ const h=location.hash.slice(1)||'home';let html;
+ if(h==='home')html=home();else if(h==='month')html=month(curM);else if(/^m\d+$/.test(h)&&mon(h.slice(1)+'월'))html=month(h.slice(1)+'월');
+ else if(h==='case')html=`<h1 style="font-size:clamp(30px,4.5vw,44px)">상황별 업무</h1><p style="color:var(--mut)">장학사 입장에서 학교 보고를 받거나 업무를 진행할 때의 순서입니다.</p>${caseGrid()}`;
+ else if(CASES.find(c=>c.id===h))html=oneCase(CASES.find(c=>c.id===h));
+ else if(h==='links')html=links();else if(h==='rules')html=rules();else if(h==='forms')html=forms();else if(h==='find')html=find(store.get('q')||'');else html=home();
+ app.innerHTML=html;
+ const sec=/^m\d+$/.test(h)?'month':CASES.find(c=>c.id===h)?'case':h;
+ document.querySelectorAll('nav.top a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+sec));
+ if(h==='rules')calc();if(h==='find'){runFind($('#q').value)}
+ if(h!=='home')scrollTo(0,0);
+}
+function calc(){const v=+$('#lv').value,d=Math.max(0,+$('#ud').value||0),hh=Math.max(0,+$('#uh').value||0);const tot=v*6-(d*6+hh);const r=$('#res');
+ r.textContent=tot>=0?`남은 허용 ${Math.floor(tot/6)}일 ${tot%6}시간`:`허용일수를 ${Math.floor(-tot/6)}일 ${(-tot)%6}시간 넘었습니다`;r.style.color=tot<0?'var(--warn)':''}
+app.addEventListener('change',e=>{const k=e.target.dataset?.k;if(k){if(e.target.checked)done[k]=1;else delete done[k];store.set('done',done);if(!location.hash||location.hash==='#home'){}else{const p=location.hash;if(/^#m\d+$/.test(p)||p==='#month'){const y=scrollY;route();scrollTo(0,y)}}}});
+app.addEventListener('input',e=>{if(['lv','ud','uh'].includes(e.target.id))calc();if(e.target.id==='q'){store.set('q',e.target.value);runFind(e.target.value)}});
+app.addEventListener('submit',e=>{e.preventDefault();runFind($('#q').value)});
+app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c!==undefined){try{await navigator.clipboard.writeText(TEXTS[+b.dataset.c][1]);toast('복사했습니다')}catch(x){toast('복사가 막혔습니다. 글을 직접 선택해 복사하세요')}}
+ if(b.dataset.u!==undefined){const t=b.dataset.m?`선생님, 안녕하세요. 인제교육지원청 체육 담당 장학사입니다. ${b.dataset.m} 관련 처리 순서와 양식은 아래 링크에서 확인하실 수 있습니다. 강원특별자치도교육청 지침과 공문을 함께 확인해 주세요.\n${b.dataset.u}`:b.dataset.u;try{await navigator.clipboard.writeText(t);toast(b.dataset.m?'안내 문구를 복사했습니다':'링크를 복사했습니다')}catch(x){toast('복사가 막혔습니다')}return}
+ if(b.dataset.f){const f=b.dataset.f,ext=f.split('.').pop();
+  try{const r=await fetch('forms/'+f);if(!r.ok)throw 0;const blob=await r.blob();
+   if(dl){await dl.save({filename:b.dataset.n.replace(/[^\p{L}\p{N} ._-]/gu,'')+'.'+ext,data:blob});toast('파일을 보냈습니다')}
+   else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=f;a.click();toast('이 화면에서는 받기가 막힐 수 있습니다')}
+  }catch(x){toast('받지 못했습니다. 다시 눌러 주세요')}}});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
