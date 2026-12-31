@@ -48,9 +48,9 @@ main{padding:26px 0 60px}
 .now p{margin:0 0 14px;opacity:.92}
 .now ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.3)}
 .now li{border-bottom:1px solid rgba(255,255,255,.22)}
-.now label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.now a.ln{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:11px 0;color:#fff;text-decoration:none;min-height:44px}.now a.ln::after{content:'›';font-size:20px}
 .now input{width:20px;height:20px;margin-top:3px;accent-color:#fff;flex:none}
-.now .tag{font-size:12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:0 8px;margin-inline-start:6px;white-space:nowrap}
+.now .pill,.now .pill.do,.now .pill.own,.now .pill.pre{background:rgba(255,255,255,.18);color:#fff}.now a.ln span{flex:1}.now .tag{font-size:12px;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:0 8px;margin-inline-start:6px;white-space:nowrap}
 .now .go{display:inline-flex;margin-top:16px;background:#fff;color:var(--tl);font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;min-height:44px;align-items:center}
 .now .cnt{margin-inline-start:12px;font-size:14px}
 .urg{display:grid;gap:10px;align-content:start}
@@ -329,7 +329,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTim
 
 function home(){
  const x=mon(curM);const [a,b]=count(curM);
- const items=x[2].slice(0,5).map((it,i)=>`<li><label><input type="checkbox" data-k="${key(curM,i,0)}" ${done[key(curM,i,0)]?'checked':''}><span>${esc(strip(it[0]))}${pill(it[0])}</span></label></li>`).join('');
+ const items=x[2].slice(0,5).map(it=>`<li><a class="ln" href="#${mid(curM)}"><span>${esc(strip(it[0]))}</span>${pill(it[0])}</a></li>`).join('');
  return `<div class="hero"><section class="now"><div class="k">${today.getFullYear()}년 ${curM} · 오늘 ${today.getMonth()+1}. ${today.getDate()}.</div><h1>${curM} 할 일</h1><p>${esc(x[1])}</p><ul>${items}</ul><a class="go" href="#${mid(curM)}">${curM} 업무 열기</a><span class="cnt">남은 일 ${a-b}개 (이달 모두 ${a}개)</span></section>
  <section class="urg"><h2>급할 때</h2>${CASES.filter(c=>c.grp==='급할 때').map(c=>`<a href="#${c.id}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}</section></div>
  <section class="sec"><h2>한 해 흐름</h2><p class="lead">칸을 누르면 그달 할 일이 열립니다. 학년도 순서(3월~다음 해 2월)입니다.</p><div class="year">${ORDER.map(m=>{const y=mon(m);return `<a href="#${mid(m)}" class="${m===curM?'cur':''}"><b>${m}</b>${esc(y[1])}</a>`}).join('')}</div></section>
